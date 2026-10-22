@@ -11,6 +11,22 @@ async function createNewUser({ username, password, profilePicture }) {
     return user;
 }
 
+async function findUserById({ userId }) {
+    const user = await prisma.user.findUnique({
+        where: { id: userId }
+    });
+    return user;
+}
+
+async function findUserByUsername({ username }) {
+    const user = await prisma.user.findFirst({
+        where: { username: username },
+    });
+    return user;
+}
+
 module.exports = {
     createNewUser,
+    findUserById,
+    findUserByUsername,
 };
