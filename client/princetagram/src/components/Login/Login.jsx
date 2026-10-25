@@ -1,6 +1,6 @@
 import styles from "./LogIn.module.css"
 import { useState, useEffect } from "react"
-import { useNavigate, useOutletContext } from "react-router";
+import { useNavigate, useOutletContext, Link } from "react-router";
 import Error from "../Error/Error";
 
 function Login() {
@@ -61,6 +61,9 @@ function Login() {
                     ))}
             </ul>
             </> }
+            <div className={styles.createAccountLinkContainer}>
+                    <Link to="/createAccount">Create Account</Link>
+            </div>
         </div>
     )
 }
