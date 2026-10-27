@@ -1,1 +1,1 @@
-import { Style, Avatar } from '@dicebear/core';
+const { Style, Avatar } = require("@dicebear/core");
