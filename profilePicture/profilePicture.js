@@ -1,8 +1,8 @@
-const { Style, Avatar } = require("@dicebear/core");
-const { all, get } = require("@dicebear/styles");
+const { all } = require("@dicebear/styles");
 
-function getAllAvatars() {
-
+async function getAllAvatars() {
+    const allStyles = all();
+    return allStyles;
 }
 
 module.exports = {
