@@ -2,6 +2,8 @@ const db = require("../db/queries");
 const { validationResult, matchedData } = require("express-validator");
 const validateUser = require("../validators/userValidator");
 const bcrypt = require("bcryptjs");
+const { Style, Avatar } = require("@dicebear/core");
+const getAllAvatars = require("../profilePicture/profilePicture");
 
 function asyncHandler(fn) {
   return function (req, res, next) {
