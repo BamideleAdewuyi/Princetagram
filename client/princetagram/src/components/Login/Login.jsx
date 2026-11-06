@@ -1,4 +1,4 @@
-import styles from "./LogIn.module.css"
+import styles from "./Login.module.css"
 import { useState, useEffect } from "react"
 import { useNavigate, useOutletContext, Link } from "react-router";
 import Error from "../Error/Error";
