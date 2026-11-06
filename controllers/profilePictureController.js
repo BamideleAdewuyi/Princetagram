@@ -1,7 +1,5 @@
-const { all } = require("@dicebear/styles");
-
 function allStylesGet(req, res) {
-    const allStyles = all();
+    const allStyles = ["lorelei", "bottts", "constellation", "planets", "patchwork"];
     res.json({ allStyles: allStyles });
 }
 
