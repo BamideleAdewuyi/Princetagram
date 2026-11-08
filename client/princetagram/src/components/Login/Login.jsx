@@ -46,23 +46,25 @@ function Login() {
 
     return(
         <div className={styles.logInContainer}>
-            <form onSubmit={logIn}>
-                <label htmlFor="username">Username</label>
-                <input type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
-                <label htmlFor="password">Password</label>
-                <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
-                <button type="submit">Log In</button>
-            </form>
-            {errors.length > 0 && 
-            <>
-            <ul>
-                {errors.map((error, index) => (
-                        <li key={index}><Error error={error} /></li>
-                    ))}
-            </ul>
-            </> }
-            <div className={styles.createAccountLinkContainer}>
-                    <Link to="/createAccount">Create Account</Link>
+            <div className={styles.logInFormContainer}>
+                <form onSubmit={logIn}>
+                    <label htmlFor="username">Username</label>
+                    <input type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
+                    <label htmlFor="password">Password</label>
+                    <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <button type="submit">Log In</button>
+                </form>
+                {errors.length > 0 && 
+                <>
+                <ul>
+                    {errors.map((error, index) => (
+                            <li key={index}><Error error={error} /></li>
+                        ))}
+                </ul>
+                </> }
+                <div className={styles.createAccountLinkContainer}>
+                        <Link to="/createAccount">Create Account</Link>
+                </div>
             </div>
         </div>
     )
