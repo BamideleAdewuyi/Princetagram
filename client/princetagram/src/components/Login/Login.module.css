@@ -1,0 +1,12 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.logInContainer {
+    width: 100vw;
+    height: 100vh;
+    background: 
+    linear-gradient(100deg, rgb(98, 29, 171) 20rem, rgb(156, 83, 216));
+}
