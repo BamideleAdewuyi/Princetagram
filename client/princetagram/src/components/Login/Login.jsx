@@ -47,7 +47,7 @@ function Login() {
     return(
         <div className={styles.logInContainer}>
             <div className={styles.logInFormContainer}>
-                <form onSubmit={logIn}>
+                <form onSubmit={logIn} className={styles.logInForm}>
                     <label htmlFor="username">Username</label>
                     <input type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
                     <label htmlFor="password">Password</label>
