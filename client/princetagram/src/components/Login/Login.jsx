@@ -48,10 +48,8 @@ function Login() {
         <div className={styles.logInContainer}>
             <div className={styles.logInFormContainer}>
                 <form onSubmit={logIn} className={styles.logInForm}>
-                    <label htmlFor="username">Username</label>
-                    <input type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
-                    <label htmlFor="password">Password</label>
-                    <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <input placeholder="Username" type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
+                    <input placeholder="Password" type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
                     <button type="submit">Log In</button>
                 </form>
                 {errors.length > 0 && 
