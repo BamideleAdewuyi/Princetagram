@@ -38,7 +38,7 @@ function CreateAccount() {
     if (!isLoading) {
         return(
         <div className={styles.createAccountContainer}>
-            <form>
+            <form className={styles.createAccountForm}>
                 <div className={styles.profilePictureSelectorContainer}>
 
                 </div>
