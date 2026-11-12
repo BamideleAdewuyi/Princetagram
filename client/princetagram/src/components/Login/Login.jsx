@@ -46,6 +46,7 @@ function Login() {
 
     return(
         <div className={styles.logInContainer}>
+            <img className={styles.princeSymbol} src="../src/assets/Icons/Symbol.png" alt="Prince Symbol" />
             <div className={styles.logInFormContainer}>
                 <form onSubmit={logIn} className={styles.logInForm}>
                     <input className={styles.logInInput} placeholder="Username" type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
