@@ -7,7 +7,7 @@ import planets from '@dicebear/styles/planets.json' with { type: 'json' };
 import patchwork from '@dicebear/styles/patchwork.json' with { type: 'json' };
 
 import Error from "../Error/Error";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 function CreateAccount() {
@@ -15,8 +15,16 @@ function CreateAccount() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-    const [styles, setStyles] = useState([]);
+    const allStyles = [lorelei, bottts, constellation, planets, patchwork];
 
+    const avatars = allStyles.map((style) => {
+                        const newStyle = new Style(style);
+                        const avatar = new Avatar(newStyle, {
+                            seed: 'New Avatar'
+                        });
+                        const svg = avatar.toString();
+                        return svg;
+                    });
 
     return(
         <div className={styles.createAccountContainer}>
