@@ -61,7 +61,7 @@ function Login() {
                 </ul>
                 </> }
                 <div className={styles.createAccountLinkContainer}>
-                        <Link to="/createAccount">Create Account</Link>
+                        <Link className={styles.createAccountLink} to="/createAccount">Create Account</Link>
                 </div>
             </div>
         </div>
