@@ -7,7 +7,7 @@ import planets from '@dicebear/styles/planets.json' with { type: 'json' };
 import patchwork from '@dicebear/styles/patchwork.json' with { type: 'json' };
 
 import Error from "../Error/Error";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
 function CreateAccount() {
