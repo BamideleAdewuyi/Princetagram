@@ -4,7 +4,7 @@ const passport = require("passport");
 const userRouter = Router();
 
 userRouter.get('/searchUsername/:username', passport.authenticate('jwt', {session: false}), userController.userByUserNameGet);
-userRouter.get('/user/:userId', passport.authenticate('jwt', {session: false}), userController.userGet);
+userRouter.get('/user/:userId', passport.authenticate('jwt', {session: false}), userController.userByIdGet);
 
 userRouter.post('/user/new', userController.newUserPost);
 
