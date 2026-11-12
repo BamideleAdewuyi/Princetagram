@@ -39,6 +39,9 @@ function CreateAccount() {
         return(
         <div className={styles.createAccountContainer}>
             <form>
+                <div className={styles.profilePictureSelectorContainer}>
+
+                </div>
                 <label htmlFor="username">Username</label>
                 <input type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
                 <label htmlFor="password">Password</label>
