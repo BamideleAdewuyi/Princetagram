@@ -1,7 +1,13 @@
 import styles from "./CreateAccount.module.css";
 import { Style, Avatar } from '@dicebear/core';
+import lorelei from '@dicebear/styles/lorelei.json' with { type: 'json' };
+import bottts from '@dicebear/styles/bottts.json' with { type: 'json' };
+import constellation from '@dicebear/styles/constellation.json' with { type: 'json' };
+import planets from '@dicebear/styles/planets.json' with { type: 'json' };
+import patchwork from '@dicebear/styles/patchwork.json' with { type: 'json' };
+
 import Error from "../Error/Error";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 function CreateAccount() {
@@ -10,33 +16,9 @@ function CreateAccount() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [styles, setStyles] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        async function getStyles() {
-            try {
 
-                const res = await fetch(`${import.meta.env.VITE_API_PORT}/getAllStyles`);
-
-                const data = await res.json();
-
-                if (res.ok) {
-                    setStyles(data.allStyles);
-                    setIsLoading(false);
-                } else {
-                    setIsLoading(false);
-                }
-
-                
-            } catch (error) {
-                console.log(error);
-            }
-        }
-        getStyles();
-    }, []);
-
-    if (!isLoading) {
-        return(
+    return(
         <div className={styles.createAccountContainer}>
             <form className={styles.createAccountForm}>
                 <div className={styles.profilePictureSelectorContainer}>
@@ -59,14 +41,7 @@ function CreateAccount() {
             </ul>
             </> }
         </div>
-        )
-    } else {
-        return(
-            <div className={styles.isLoadingContainer}>
-                <h1 className={styles.isLoadingHeading}>Loading</h1>
-            </div>
-        )
-    }
+    )
 }
 
 export default CreateAccount;
