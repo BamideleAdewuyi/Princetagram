@@ -1,5 +1,5 @@
 import styles from "./CreateAccount.module.css";
-import { Style, Avatar } from '@dicebear/core';
+import { Style, Avatar as DiceBearAvatar } from '@dicebear/core';
 import lorelei from '@dicebear/styles/lorelei.json' with { type: 'json' };
 import bottts from '@dicebear/styles/bottts.json' with { type: 'json' };
 import constellation from '@dicebear/styles/constellation.json' with { type: 'json' };
@@ -19,7 +19,7 @@ function CreateAccount() {
 
     const avatars = allStyles.map((style) => {
                         const newStyle = new Style(style);
-                        const avatar = new Avatar(newStyle, {
+                        const avatar = new DiceBearAvatar(newStyle, {
                             seed: 'New Avatar'
                         });
                         const svg = avatar.toString();
@@ -29,7 +29,7 @@ function CreateAccount() {
     return(
         <div className={styles.createAccountContainer}>
             <form className={styles.createAccountForm}>
-                <div className={styles.profilePictureSelectorContainer}>
+                <div className={styles.avatarSelectorContainer}>
 
                 </div>
                 <label htmlFor="username">Username</label>
