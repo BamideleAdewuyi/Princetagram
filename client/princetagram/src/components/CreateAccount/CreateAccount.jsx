@@ -6,6 +6,7 @@ import constellation from '@dicebear/styles/constellation.json' with { type: 'js
 import planets from '@dicebear/styles/planets.json' with { type: 'json' };
 import patchwork from '@dicebear/styles/patchwork.json' with { type: 'json' };
 
+import Avatar from "../Avatar/Avatar";
 import Error from "../Error/Error";
 import { useState } from "react";
 import { useNavigate } from "react-router";
