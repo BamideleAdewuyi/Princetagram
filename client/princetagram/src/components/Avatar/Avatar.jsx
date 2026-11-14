@@ -1,9 +1,9 @@
 import styles from "./Avatar.module.css";
 
-function Avatar({ src, handleClick, styling, alt }) {
+function Avatar({ src, handleClick, styling, alt, className }) {
     return(
-        <div onClick={() => handleClick(name)} className={styles.avatarContainer}>
-            <img className={styling} src={src} alt={alt ? alt : "User avatar"} />
+        <div onClick={() => handleClick()} className={styles.avatarContainer} style={styling}>
+            <img className={className} src={src} alt={alt ? alt : "User avatar"} />
         </div>
     )
 }
