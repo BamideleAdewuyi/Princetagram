@@ -37,7 +37,7 @@ function CreateAccount() {
             <form className={styles.createAccountForm}>
                 <div className={styles.avatarSelectorContainer}>
                     {avatars.map((avatar, index) => (
-                        <Avatar key={index} src={avatar} handleClick={() => console.log("DAWG")} styling={"createAccountAvatar"}/>
+                        <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '5em', width: "5em" }} />
                     ))}
                 </div>
                 <label htmlFor="username">Username</label>
