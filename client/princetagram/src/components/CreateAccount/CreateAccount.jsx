@@ -17,21 +17,28 @@ function CreateAccount() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const allStyles = [lorelei, bottts, constellation, planets, patchwork];
+    const allSeeds = ["1", "2", "3", "4", "5"];
+    const avatars = [];
 
-    const avatars = allStyles.map((style) => {
-                        const newStyle = new Style(style);
-                        const avatar = new DiceBearAvatar(newStyle, {
-                            seed: 'New Avatar'
-                        });
-                        const svg = avatar.toString();
-                        return svg;
-                    });
+    allStyles.forEach(function(style){
+        allSeeds.forEach(function(seed){
+            const newStyle = new Style(style);
+            const avatar = new DiceBearAvatar(newStyle, {
+                seed: seed
+            });
+            const svg = avatar.toDataUri();
+            console.log("svg: ", svg)
+            avatars.push(svg);
+        })
+    });
 
     return(
         <div className={styles.createAccountContainer}>
             <form className={styles.createAccountForm}>
                 <div className={styles.avatarSelectorContainer}>
-
+                    {avatars.map((avatar, index) => (
+                        <Avatar key={index} src={avatar} name={"placeholder"} handleClick={() => console.log("DAWG")} styling={"createAccountAvatar"}/>
+                    ))}
                 </div>
                 <label htmlFor="username">Username</label>
                 <input type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
