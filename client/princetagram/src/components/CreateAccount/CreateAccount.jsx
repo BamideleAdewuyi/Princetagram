@@ -41,7 +41,7 @@ function CreateAccount() {
                         <h2 className={styles.avatarSelectorHeading}>Choose Avatar</h2>
                         <div className={styles.avatars}>
                             {avatars.map((avatar, index) => (
-                                <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em" }} />
+                                <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em", padding: "1em" }} />
                             ))}
                         </div>
                     </div>
