@@ -17,7 +17,7 @@ function CreateAccount() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const allStyles = [lorelei, bottts, constellation, planets, patchwork];
-    const allSeeds = ["1", "2", "3", "4", "5"];
+    const allSeeds = ["1", "2", "3", "4", "5", "6"];
     const avatars = [];
 
     allStyles.forEach(function(style){
