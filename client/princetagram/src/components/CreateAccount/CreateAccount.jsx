@@ -39,7 +39,7 @@ function CreateAccount() {
                     <h1 className={styles.createAccountHeading}>Create Account</h1>
                     <div className={styles.avatarSelectorContainer}>
                         {avatars.map((avatar, index) => (
-                            <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '5em', width: "5em" }} />
+                            <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em" }} />
                         ))}
                     </div>
                     <input placeholder="Username" className={styles.createAccountInput} type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
