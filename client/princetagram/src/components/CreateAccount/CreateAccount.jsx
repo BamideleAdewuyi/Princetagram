@@ -33,10 +33,34 @@ function CreateAccount() {
         })
     });
 
+    async function addUser(e) {
+        e.preventDefault();
+        const userObj = { selectedAvatar, username, password, confirmPassword };
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/user/new`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(userObj)
+        })
+
+        const data = await res.json();
+
+        if (data.msg) {
+            alert(data.msg);
+            navigate('/');
+        } else {
+            setErrors(data.errors.map((error) => error.msg));
+        }
+
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     return(
         <div className={styles.createAccountContainer}>
             <div className={styles.createAccountFormContainer}>
-                <form className={styles.createAccountForm}>
+                <form className={styles.createAccountForm} onSubmit={addUser}>
                     <h1 className={styles.createAccountHeading}>Create Account</h1>
                     <div className={styles.avatarSelectorContainer}>
                         <h2 className={styles.avatarSelectorHeading}>Choose Avatar</h2>
