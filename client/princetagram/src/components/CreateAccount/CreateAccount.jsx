@@ -38,9 +38,12 @@ function CreateAccount() {
                 <form className={styles.createAccountForm}>
                     <h1 className={styles.createAccountHeading}>Create Account</h1>
                     <div className={styles.avatarSelectorContainer}>
-                        {avatars.map((avatar, index) => (
-                            <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em" }} />
-                        ))}
+                        <h2 className={styles.avatarSelectorHeading}>Choose Avatar</h2>
+                        <div className={styles.avatars}>
+                            {avatars.map((avatar, index) => (
+                                <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em" }} />
+                            ))}
+                        </div>
                     </div>
                     <input placeholder="Username" className={styles.createAccountInput} type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
                     <input placeholder="Password" className={styles.createAccountInput} type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
