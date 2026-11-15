@@ -23,9 +23,7 @@ const validateUser = [
     body("password").trim()
         .isLength({ min: 3 }).withMessage(`Password ${passwordErr}`),
     body("confirmPassword").trim()
-        .custom((value, { req }) =>  value === req.body.password).withMessage(confirmPasswordErr),
-    body("profilePicture").trim()
-        .isLength({ min: 1 }).withMessage(`Profile Picture ${lengthErr}`)
+        .custom((value, { req }) =>  value === req.body.password).withMessage(confirmPasswordErr)
 ];
 
 module.exports = validateUser;
