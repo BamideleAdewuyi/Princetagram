@@ -45,7 +45,7 @@ function CreateAccount() {
 
         const data = await res.json();
 
-        if (data.msg) {
+        if (res.ok && data.msg) {
             alert(data.msg);
             navigate('/');
         } else {
