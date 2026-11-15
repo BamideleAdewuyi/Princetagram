@@ -45,7 +45,7 @@ function CreateAccount() {
                     <input placeholder="Username" className={styles.createAccountInput} type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
                     <input placeholder="Password" className={styles.createAccountInput} type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
                     <input placeholder="Confirm Password" className={styles.createAccountInput} type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
-                    <button type="submit">Create Account</button>
+                    <button className={styles.createAccountButton} type="submit">Sign Up</button>
                 </form>
                 {errors.length > 0 && 
                 <>
