@@ -35,10 +35,10 @@ const newUserPost = [
       });
     }
     
-    const { username, password, profilePicture } = matchedData(req);
+    const { selectedAvatar, username, password, profilePicture } = matchedData(req);
     const hashedPassword = await bcrypt.hash(password, 10);
     
-    await db.createNewUser({ username, password: hashedPassword, profilePicture });
+    await db.createNewUser({ avatar: selectedAvatar, username, password: hashedPassword, profilePicture });
     return res.status(201).json({
       msg: "User created successfully"
     });
