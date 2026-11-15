@@ -42,9 +42,9 @@ function CreateAccount() {
                             <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '5em', width: "5em" }} />
                         ))}
                     </div>
-                    <input placeholder="Username" type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
-                    <input placeholder="Password" type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
-                    <input placeholder="Confirm Password" type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
+                    <input placeholder="Username" className={styles.createAccountInput} type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
+                    <input placeholder="Password" className={styles.createAccountInput} type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
+                    <input placeholder="Confirm Password" className={styles.createAccountInput} type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
                     <button type="submit">Create Account</button>
                 </form>
                 {errors.length > 0 && 
