@@ -34,28 +34,31 @@ function CreateAccount() {
 
     return(
         <div className={styles.createAccountContainer}>
-            <form className={styles.createAccountForm}>
-                <div className={styles.avatarSelectorContainer}>
-                    {avatars.map((avatar, index) => (
-                        <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '5em', width: "5em" }} />
-                    ))}
-                </div>
-                <label htmlFor="username">Username</label>
-                <input type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
-                <label htmlFor="password">Password</label>
-                <input type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
-                <label htmlFor="confirmPassword">Confirm Password</label>
-                <input type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
-                <button type="submit">Create Account</button>
-            </form>
-            {errors.length > 0 && 
-            <>
-            <ul>
-                {errors.map((error, index) => (
-                        <li key={index}><Error error={error} /></li>
-                    ))}
-            </ul>
-            </> }
+            <div className={styles.createAccountFormContainer}>
+                <form className={styles.createAccountForm}>
+                    <h1 className={styles.createAccountHeading}>Create Account</h1>
+                    <div className={styles.avatarSelectorContainer}>
+                        {avatars.map((avatar, index) => (
+                            <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '5em', width: "5em" }} />
+                        ))}
+                    </div>
+                    <label htmlFor="username">Username</label>
+                    <input type="text" name="username" value={username} onChange={e => setUsername(e.target.value)}/>
+                    <label htmlFor="password">Password</label>
+                    <input type="password" name="password" value={password} onChange={e => setPassword(e.target.value)}/>
+                    <label htmlFor="confirmPassword">Confirm Password</label>
+                    <input type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
+                    <button type="submit">Create Account</button>
+                </form>
+                {errors.length > 0 && 
+                <>
+                <ul>
+                    {errors.map((error, index) => (
+                            <li key={index}><Error error={error} /></li>
+                        ))}
+                </ul>
+                </> }
+            </div>
         </div>
     )
 }
