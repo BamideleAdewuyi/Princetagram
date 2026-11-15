@@ -20,6 +20,7 @@ function CreateAccount() {
     const allStyles = [lorelei, bottts, constellation, planets, patchwork];
     const allSeeds = ["1", "2", "3", "4", "5", "6"];
     const avatars = [];
+    const navigate = useNavigate();
 
     allStyles.forEach(function(style){
         allSeeds.forEach(function(seed){
