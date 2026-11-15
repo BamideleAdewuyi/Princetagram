@@ -1,8 +1,9 @@
 const prisma = require("../lib/prisma.js");
 
-async function createNewUser({ username, password, profilePicture }) {
+async function createNewUser({ avatar, username, password, profilePicture }) {
     const user = await prisma.user.create({
         data: {
+            avatar: avatar,
             username: username,
             password: password,
             profilePicture: profilePicture,
