@@ -1,0 +1,58 @@
+.createAccountContainer, .createAccountForm, .avatarSelectorContainer {
+    display: flex;
+}
+
+.createAccountContainer {
+    width: 100%;
+    min-height: 100vh;
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
+    justify-content: center;
+    align-items: center;
+}
+
+.createAccountContainer, .createAccountForm, .avatarSelectorContainer {
+    flex-direction: column;
+}
+
+.avatarSelectorContainer {
+    width: 35em;
+}
+
+.createAccountFormContainer {
+    width: 35em;
+    justify-content: center;
+}
+
+.createAccountButton, .createAccountInput, .avatars {
+    outline: 1px solid white;
+}
+
+.createAccountButton, .createAccountInput {
+    margin-top: 1em;
+    height: 3em;
+}
+
+.createAccountHeading {
+    text-align: center;
+    padding-bottom: 2em;
+}
+
+.createAccountHeading, .avatarSelectorHeading, .createAccountInput, ::placeholder {
+    color: rgb(240, 255, 255);
+}
+
+.createAccountInput {
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(88, 32, 135));
+    padding: 0 0 0 1em;
+}
+
+.avatars {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    height: 20em;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    justify-content: space-evenly;
+}
