@@ -16,6 +16,7 @@ function CreateAccount() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [selectedAvatar, setSelectedAvatar] = useState(null);
     const allStyles = [lorelei, bottts, constellation, planets, patchwork];
     const allSeeds = ["1", "2", "3", "4", "5", "6"];
     const avatars = [];
@@ -40,7 +41,7 @@ function CreateAccount() {
                         <h2 className={styles.avatarSelectorHeading}>Choose Avatar</h2>
                         <div className={styles.avatars}>
                             {avatars.map((avatar, index) => (
-                                <Avatar key={index} src={avatar} handleClick={() => console.log("")} styling={{ height: '9em', width: "9em", padding: "1em" }} />
+                                <Avatar key={index} src={avatar} handleClick={() => setSelectedAvatar(avatar)} styling={{ height: '9em', width: "9em", padding: "1em", outline: selectedAvatar == avatar && "1px solid white" }} />
                             ))}
                         </div>
                     </div>
