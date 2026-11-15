@@ -27,7 +27,6 @@ function CreateAccount() {
                 seed: seed
             });
             const svg = avatar.toDataUri();
-            console.log("svg: ", svg)
             avatars.push(svg);
         })
     });
