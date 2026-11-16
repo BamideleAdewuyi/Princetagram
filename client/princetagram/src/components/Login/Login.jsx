@@ -15,7 +15,7 @@ function Login() {
 
     useEffect(() => {
         if (user) {
-            navigate("/home")
+            navigate("/home", { replace: true })
         };
     }, [user, navigate]);
 
