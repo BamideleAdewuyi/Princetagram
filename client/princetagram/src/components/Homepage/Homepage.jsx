@@ -17,7 +17,7 @@ function Homepage() {
 
     return(
         <div className={styles.homepageContainer}>
-
+            <Navbar />
         </div>
     )
 }
