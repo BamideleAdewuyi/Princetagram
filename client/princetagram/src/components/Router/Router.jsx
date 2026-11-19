@@ -2,6 +2,7 @@ import App from '../../App'
 import { createBrowserRouter } from 'react-router'
 import Login from '../Login/Login'
 import CreateAccount from '../CreateAccount/CreateAccount'
+import Homepage from '../Homepage/Homepage'
 
 
 const router = createBrowserRouter([
@@ -11,6 +12,7 @@ const router = createBrowserRouter([
     children: [
         {path: "/", element: <Login />},
         {path: "/createAccount", element: <CreateAccount />},
+        {path: "/home", element: <Homepage />}
     ]
   }
 ])
