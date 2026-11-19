@@ -38,12 +38,17 @@
     height: 3em;
 }
 
+.alreadyHaveAccountMessage {
+    text-align: center;
+    padding-top: 1em;
+}
+
 .createAccountHeading {
     text-align: center;
     padding-bottom: 2em;
 }
 
-.createAccountHeading, .avatarSelectorHeading, .createAccountInput, ::placeholder, .createAccountError {
+.createAccountHeading, .avatarSelectorHeading, .createAccountInput, ::placeholder, .createAccountError, .alreadyHaveAccountMessage, .alreadyHaveAccountLink {
     color: rgb(240, 255, 255);
 }
 
