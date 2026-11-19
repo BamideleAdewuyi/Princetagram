@@ -1,6 +1,6 @@
 import styles from "./Homepage.module.css";
 import { useEffect } from "react";
-import { useNavigate, useOutletContext, Link } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 
 
 function Homepage() {
