@@ -9,7 +9,7 @@ import patchwork from '@dicebear/styles/patchwork.json' with { type: 'json' };
 import Avatar from "../Avatar/Avatar";
 import Error from "../Error/Error";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 
 function CreateAccount() {
     const [errors, setErrors] = useState([]);
@@ -75,6 +75,7 @@ function CreateAccount() {
                     <input placeholder="Confirm Password" className={styles.createAccountInput} type="password" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}/>
                     <button className={styles.createAccountButton} type="submit">Sign Up</button>
                 </form>
+                <p className={styles.alreadyHaveAccountMessage}>Already have an account? <Link className={styles.alreadyHaveAccountLink} to={"/"}>Log In</Link> </p>
                 {errors.length > 0 && 
                 <>
                 <div className={styles.createAccountErrorsContainer}>
