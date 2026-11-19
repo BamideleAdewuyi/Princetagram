@@ -17,6 +17,7 @@ model User {
   likes                       Like[]
   requestsSent                Int[]
   requestsReceived            Int[]
+  friendIds                   Int[]
 } 
 
 model Comment {
