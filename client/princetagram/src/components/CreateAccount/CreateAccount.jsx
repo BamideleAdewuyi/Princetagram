@@ -77,11 +77,13 @@ function CreateAccount() {
                 </form>
                 {errors.length > 0 && 
                 <>
-                <ul>
-                    {errors.map((error, index) => (
-                            <li key={index}><Error error={error} /></li>
-                        ))}
-                </ul>
+                <div className={styles.createAccountErrorsContainer}>
+                    <ul>
+                        {errors.map((error, index) => (
+                                <li className={styles.createAccountError} key={index}><Error error={error} /></li>
+                            ))}
+                    </ul>
+                </div>
                 </> }
             </div>
         </div>
