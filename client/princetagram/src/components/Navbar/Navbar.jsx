@@ -1,7 +1,9 @@
 import styles from "./Navbar.module.css";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 
 function Navbar() {
+
+    const { setUser } = useOutletContext();
     return (
         <div className={styles.navbarContainer}>
             <Link className={styles.navbarLink}>Home</Link>
@@ -9,7 +11,10 @@ function Navbar() {
             <Link className={styles.navbarLink}>Find Friends</Link>
             <Link className={styles.navbarLink}>Friends</Link>
             <button type="button" className={styles.navbarButton}>Friend Requests</button>
-            <Link className={styles.navbarLink}>Log Out</Link>
+            <Link className={styles.navbarLink} onClick={() => {
+                    setUser(null);
+                    localStorage.removeItem("token");
+            }}>Log Out</Link>
         </div>
     )
 }
