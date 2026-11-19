@@ -9,6 +9,7 @@ function Navbar() {
             <Link className={styles.navbarLink}>Find Friends</Link>
             <Link className={styles.navbarLink}>Friends</Link>
             <button type="button" className={styles.navbarButton}>Friend Requests</button>
+            <Link className={styles.navbarLink}>Log Out</Link>
         </div>
     )
 }
