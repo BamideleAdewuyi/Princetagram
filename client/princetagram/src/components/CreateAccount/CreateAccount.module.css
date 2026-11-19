@@ -2,6 +2,11 @@
     display: flex;
 }
 
+.createAccountErrorsContainer {
+    margin-top: 2em;
+    margin-left: 1em;
+}
+
 .createAccountContainer {
     width: 100%;
     min-height: 100vh;
@@ -38,7 +43,7 @@
     padding-bottom: 2em;
 }
 
-.createAccountHeading, .avatarSelectorHeading, .createAccountInput, ::placeholder {
+.createAccountHeading, .avatarSelectorHeading, .createAccountInput, ::placeholder, .createAccountError {
     color: rgb(240, 255, 255);
 }
 
