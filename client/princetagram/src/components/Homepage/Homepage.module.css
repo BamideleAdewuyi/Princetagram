@@ -1,0 +1,7 @@
+.homepageContainer {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
+}
