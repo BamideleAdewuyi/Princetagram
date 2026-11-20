@@ -6,6 +6,7 @@ function Navbar() {
     const { setUser } = useOutletContext();
     return (
         <div className={styles.navbarContainer}>
+            <img className={styles.navbarPrinceSymbol} src="../src/assets/Icons/Symbol.png" alt="Prince Symbol" />
             <Link className={styles.navbarLink}>Home</Link>
             <Link className={styles.navbarLink}>Profile</Link>
             <Link className={styles.navbarLink}>Find Friends</Link>
