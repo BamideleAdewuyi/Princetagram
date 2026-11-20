@@ -5,4 +5,13 @@
 
 .navbarLink, .navbarButton {
     color: rgb(240, 255, 255);
+    font-size: large;
+}
+.navbarLink {
+    text-decoration: none;
+}
+
+.navbarButton {
+    background: none;
+    cursor: pointer;
 }
