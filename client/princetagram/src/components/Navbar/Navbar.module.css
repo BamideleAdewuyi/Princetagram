@@ -1,17 +1,47 @@
-.navbarContainer {
+.navbarContainer, .navbarLink, .navbarButton {
     display: flex;
+}
+
+.navbarIcon, .navbarPrinceSymbol {
+    filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(382%) hue-rotate(155deg) brightness(106%) contrast(103%);
+}
+
+.navbarPrinceSymbol {
+    width: 5em;
+    height: 5em;
+    align-self: center;
+    padding-bottom: 1em;
+}
+
+.navbarContainer {
+    outline: 1px solid white;
     flex-direction: column;
+    min-width: 30%;
 }
 
 .navbarLink, .navbarButton {
     color: rgb(240, 255, 255);
     font-size: large;
 }
+
 .navbarLink {
     text-decoration: none;
+}
+
+.navbarLink, .navbarButton {
+    align-items: center;
+    padding-bottom: 1em;
+    justify-content: flex-start;
 }
 
 .navbarButton {
     background: none;
     cursor: pointer;
+}
+
+.navbarIcon {
+    width: 2em;
+    height: 2em;
+    padding-right: 1em;
+    padding-left: 1em;
 }
