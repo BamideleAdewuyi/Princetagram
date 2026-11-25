@@ -21,8 +21,8 @@ function Homepage() {
             <div className={styles.timelineContainer}>
                 <div className={styles.postFormContainer}>
                     <form className={styles.postForm}>
-                        <input placeholder="New post" type="text" />
-                        <button type="submit">Post</button>
+                        <input className={styles.postFormInput} placeholder="New post" type="text" />
+                        <button className={styles.postFormButton} type="submit">Post</button>
                     </form>
                 </div>
                 <div className={styles.postsContainer}>
