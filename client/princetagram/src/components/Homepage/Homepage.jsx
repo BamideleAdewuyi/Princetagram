@@ -20,7 +20,10 @@ function Homepage() {
             <Navbar />
             <div className={styles.timelineContainer}>
                 <div className={styles.postFormContainer}>
-
+                    <form className={styles.postForm}>
+                        <input placeholder="New post" type="text" />
+                        <button type="submit">Post</button>
+                    </form>
                 </div>
                 <div className={styles.postsContainer}>
 
