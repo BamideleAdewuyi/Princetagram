@@ -16,7 +16,7 @@
 .navbarContainer {
     outline: 1px solid white;
     flex-direction: column;
-    min-width: 30%;
+    min-width: 20%;
 }
 
 .navbarLink, .navbarButton {
