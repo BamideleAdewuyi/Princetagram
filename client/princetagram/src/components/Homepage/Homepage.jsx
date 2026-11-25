@@ -18,6 +18,14 @@ function Homepage() {
     return(
         <div className={styles.homepageContainer}>
             <Navbar />
+            <div className={styles.timelineContainer}>
+                <div className={styles.postFormContainer}>
+
+                </div>
+                <div className={styles.postsContainer}>
+
+                </div>
+            </div>
         </div>
     )
 }
