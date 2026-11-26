@@ -26,8 +26,19 @@ async function findUserByUsername({ username }) {
     return user;
 }
 
+async function createNewPost({ authorId, text }) {
+    const post = await prisma.post.create({
+        data: {
+            text: text,
+            authorId: authorId,
+        }
+    });
+    return post;
+}
+
 module.exports = {
     createNewUser,
     findUserById,
     findUserByUsername,
+    createNewPost,
 };
