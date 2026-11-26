@@ -1,7 +1,40 @@
-.homepageContainer {
+.homepageContainer, .postForm {
     display: flex;
+}
+
+.homepageContainer, .timelineContainer {
     width: 100%;
+}
+
+.homepageContainer {
     min-height: 100vh;
     background: 
     linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
+}
+
+.postForm {
+    flex-direction: column;
+    width: 50%;
+    justify-self: center;
+}
+
+.postFormButton, .postFormTextArea {
+    margin-top: 1em;
+    outline: 1px solid white;
+    height: 3em;
+}
+
+.postFormTextArea {
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(88, 32, 135));
+    padding: 1em 1em 0 1em;
+    color: rgb(240, 255, 255);
+    height: 10em;
+}
+
+.postFormButton {
+    margin-bottom: 1em;
+    background-color: azure;
+    align-self: center;
+    width: 30%;
 }
