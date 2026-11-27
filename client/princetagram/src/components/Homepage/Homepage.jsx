@@ -28,7 +28,7 @@ function Homepage() {
             <div className={styles.timelineContainer}>
                 <div className={styles.postFormContainer}>
                     <form className={styles.postForm}>
-                        <textarea className={styles.postFormTextArea} name= "post" placeholder="New post" type="text" />
+                        <textarea className={styles.postFormTextArea} name= "post" placeholder="New post" type="text" value={ text } onChange={e => setText(e.target.value)}/>
                         <button className={styles.postFormButton} type="submit">Post</button>
                     </form>
                 </div>
