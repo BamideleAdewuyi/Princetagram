@@ -8,6 +8,7 @@ import Error from "../Error/Error";
 function Homepage() {
 
     const { user, setUser } = useOutletContext();
+    const { text, setText } = useState('');
 
     const navigate = useNavigate();
     useEffect(() => {
