@@ -18,7 +18,7 @@ const newPostPost = [
       });
     }
     
-    const authorId = Number(req.id);
+    const authorId = Number(req.user.id);
     const { text } = matchedData(req);
     
     await db.createNewPost({ authorId, text });
