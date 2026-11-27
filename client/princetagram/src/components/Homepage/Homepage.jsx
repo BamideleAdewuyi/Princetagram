@@ -15,6 +15,11 @@ function Homepage() {
             };
         }, [user, navigate]);
 
+    async function newPost(e) {
+        e.preventDefault();
+        
+    }
+
     return(
         <div className={styles.homepageContainer}>
             <Navbar />
