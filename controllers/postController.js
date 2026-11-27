@@ -7,3 +7,27 @@ function asyncHandler(fn) {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
 }
+
+const newPostPost = [
+  validatePost,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array()
+      });
+    }
+    
+    const authorId = req.id;
+    const { text } = matchedData(req);
+    
+    await db.createNewPost({ authorId, text });
+    return res.status(201).json({
+      msg: "Post created successfully"
+    });
+  })
+];
+
+module.exports = {
+    newPostPost
+};
