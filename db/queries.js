@@ -36,19 +36,21 @@ async function createNewPost({ authorId, text }) {
     return post;
 }
 
-async function findPostById({ postId, userId }) {
+async function findTimeline({ userId }) {
     const user = await findUserById({ userId });
-    const post = await prisma.post.findUnique({
-        where: { id: postId }
+    const timeline = await prisma.post.findMany({
+        where: {
+            authorId: {
+                in: [...user.friendIds, userId]
+            }
+        },
+        orderBy: { postedAt: "desc" },
+        include: {
+            author: { select: { id: true, username: true, avatar: true } }, comments: true, likes: true,
+        }
     });
 
-    if (post) {
-        if (user.friendIds.includes(post.authorId) || post.authorId == userId) {
-            return post
-        }
-    } else {
-        return
-    }
+    return timeline;
 }
 
 module.exports = {
@@ -56,4 +58,5 @@ module.exports = {
     findUserById,
     findUserByUsername,
     createNewPost,
+    findTimeline,
 };
