@@ -36,6 +36,21 @@ async function createNewPost({ authorId, text }) {
     return post;
 }
 
+async function findPostById({ postId, userId }) {
+    const user = await findUserById({ userId });
+    const post = await prisma.post.findUnique({
+        where: { id: postId }
+    });
+
+    if (post) {
+        if (user.friendIds.includes(post.authorId) || post.authorId == userId) {
+            return post
+        }
+    } else {
+        return
+    }
+}
+
 module.exports = {
     createNewUser,
     findUserById,
