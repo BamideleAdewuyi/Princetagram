@@ -3,6 +3,7 @@ const postController = require("../controllers/postController");
 const passport = require("passport");
 const postRouter = Router();
 
+postRouter.get('/timeline', passport.authenticate('jwt', {session: false}), postController.timelineGet);
 postRouter.post('/post/new', passport.authenticate('jwt', {session: false}), postController.newPostPost);
 
 module.exports = postRouter;
