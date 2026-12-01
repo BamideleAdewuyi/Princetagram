@@ -30,7 +30,7 @@ const newPostPost = [
 
 async function timelineGet(req, res) {
   const userId = Number(req.user.id);
-  const timeline = db.findTimeline({ userId });
+  const timeline = await db.findTimeline({ userId });
   return res.json({ timeline: timeline });
 }
 
