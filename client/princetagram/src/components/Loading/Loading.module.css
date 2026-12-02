@@ -1,0 +1,14 @@
+.loadingContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loadingPrinceSymbol {
+    filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(382%) hue-rotate(155deg) brightness(106%) contrast(103%);
+}
+
+.loadingHeading {
+    color: rgb(240, 255, 255);
+}
