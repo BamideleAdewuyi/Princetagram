@@ -9,14 +9,45 @@ function Homepage() {
 
     const { user, setUser } = useOutletContext();
     const [text, setText] = useState('');
+    const [timeline, setTimeline] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [errors, setErrors] = useState([]);
 
     const navigate = useNavigate();
+
     useEffect(() => {
             if (!user) {
                 navigate("/", { replace: true })
             };
         }, [user, navigate]);
+
+    
+    useEffect(() => {
+        async function getTimeline() {
+            try {
+                const token = localStorage.getItem("token");
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/timeline`, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}` },
+                })
+
+                const data = await res.json();
+                
+                if (res.ok) {
+                    setTimeline(data.timeline);
+                    setIsLoading(false);
+                } else {
+                    console.log("Timeline unavailable")
+                    setIsLoading(false);
+                    localStorage.removeItem("token");
+                }
+
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        getTimeline()
+    }, []);
 
     async function newPost(e) {
         e.preventDefault();
