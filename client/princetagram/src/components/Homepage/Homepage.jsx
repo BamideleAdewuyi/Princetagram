@@ -90,7 +90,9 @@ function Homepage() {
                     </form>
                 </div>
                 <div className={styles.postsContainer}>
-
+                    {isLoading ? 
+                        <Loading/> :
+                        <></>}
                 </div>
             </div>
         </div>
