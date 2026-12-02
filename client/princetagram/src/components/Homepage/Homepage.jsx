@@ -2,6 +2,7 @@ import styles from "./Homepage.module.css";
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router";
 import Navbar from "../Navbar/Navbar";
+import Loading from "../Loading/Loading";
 import Error from "../Error/Error";
 
 
