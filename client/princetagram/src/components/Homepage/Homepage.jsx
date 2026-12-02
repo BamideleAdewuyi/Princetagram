@@ -12,6 +12,7 @@ function Homepage() {
     const [timeline, setTimeline] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [errors, setErrors] = useState([]);
+    const [refreshKey, setRefreshKey] = useState(false);
 
     const navigate = useNavigate();
 
@@ -39,15 +40,15 @@ function Homepage() {
                 } else {
                     console.log("Timeline unavailable")
                     setIsLoading(false);
-                    localStorage.removeItem("token");
                 }
 
             } catch (error) {
                 console.log(error)
+                setIsLoading(false);
             }
         }
         getTimeline()
-    }, []);
+    }, [refreshKey]);
 
     async function newPost(e) {
         e.preventDefault();
@@ -65,7 +66,8 @@ function Homepage() {
 
         if (data.msg) {
             console.log(data.msg);
-            navigate('/');
+            setText('');
+            setRefreshKey(prev => !prev);
         } else {
             setErrors(data.errors.map((error) => error.msg));
         }
