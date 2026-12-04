@@ -1,0 +1,36 @@
+.postPreviewContainer, .postPreviewUserInfo, .postPreviewDateAndTime {
+    display: flex;
+}
+
+.postPreviewContainer {
+    flex-direction: column;
+    padding: 0.5em;
+    outline: 2px solid rgb(240, 255, 255);
+    background-color: rgb(240, 255, 255);
+    margin: 1em;
+    border-radius: 25px;
+}
+
+.postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate {
+    color: rgb(55, 24, 89);
+}
+.postPreviewDate, .postPreviewTime {
+    padding-left: 1em;
+    font-size: smaller;
+}
+
+.postPreviewUsername {
+    font-weight: bold;
+    font-size: larger;
+    padding-left: 2em;
+}
+
+.postPreviewUsername {
+    align-self: center;
+}
+
+.postPreviewText {
+    padding-top: 1em;
+    padding-bottom: 1em;
+    padding-left: 5em;
+}
