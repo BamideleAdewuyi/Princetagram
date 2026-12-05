@@ -34,7 +34,22 @@ async function timelineGet(req, res) {
   return res.json({ timeline: timeline });
 }
 
+async function postsByAuthorIdGet(req, res) {
+  const userId = Number(req.user.id);
+  const authorId = Number(req.params.authorId);
+  const user = await db.findUserById({ userId });
+  if (user.friendIds.includes(authorId) || userId == authorId) {
+    const posts = await db.findPostsByAuthorId({ authorId });
+    return res.json({ posts: posts });
+  } else {
+    return res.status(403).json({
+      msg: "Not authorised"
+    });
+  }
+}
+
 module.exports = {
     newPostPost,
-    timelineGet
+    timelineGet,
+    postsByAuthorIdGet,
 };
