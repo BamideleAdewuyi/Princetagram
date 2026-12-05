@@ -1,21 +1,40 @@
-.homepageContainer, .postForm {
+.homepageContainer, .postForm, .timelineContainer {
     display: flex;
 }
+
+.timelineContainer, .postForm {
+    flex-direction: column;
+}
+
+.timelineContainer, .homepageContainer {
+    height: 100vh;
+}
+
 
 .homepageContainer, .timelineContainer {
     width: 100%;
 }
 
+.timelineContainer {
+    overflow-y: auto;
+}
+
 .homepageContainer {
-    min-height: 100vh;
+    overflow: hidden;
     background: 
     linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
 }
 
+.postFormContainer {
+    position: sticky; top:0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
 .postForm {
-    flex-direction: column;
     width: 50%;
-    justify-self: center;
+    margin: 0 auto;
 }
 
 .postFormButton, .postFormTextArea {
