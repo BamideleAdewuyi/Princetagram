@@ -3,7 +3,7 @@ import { Link, useOutletContext } from "react-router";
 
 function Navbar() {
 
-    const { setUser } = useOutletContext();
+    const { user, setUser } = useOutletContext();
     return (
         <div className={styles.navbarContainer}>
             <img className={styles.navbarPrinceSymbol} src="../src/assets/Icons/Symbol.png" alt="Prince Symbol" />
