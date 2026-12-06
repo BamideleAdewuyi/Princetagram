@@ -14,6 +14,14 @@ function PostPreview({ post }) {
                 <p className={styles.postPreviewUsername}>{username}</p>
             </div>
             <p className={styles.postPreviewText}>{post.text}</p>
+            <div className={styles.postInteractionsContainer}>
+                {post.likes.length == 1 ? 
+                <p className={styles.postLikes}>1 like</p> :
+                <p className={styles.postLikes}>{post.likes.length} likes</p>}
+                {post.comments.length == 1 ? 
+                <p className={styles.postComments}>1 comment</p> :
+                <p className={styles.postComments}>{post.comments.length} comments</p>}
+            </div>
             <div className={styles.postPreviewDateAndTime}>
                 <p className={styles.postPreviewTime}>{time}</p>
                 <p className={styles.postPreviewDate}>{date}</p>
