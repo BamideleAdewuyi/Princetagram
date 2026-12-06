@@ -13,7 +13,8 @@ const router = createBrowserRouter([
     children: [
         {path: "/", element: <Login />},
         {path: "/createAccount", element: <CreateAccount />},
-        {path: "/home", element: <Homepage />}
+        {path: "/home", element: <Homepage />},
+        {path: "/profile/:userId", element: <Profile />}
     ]
   }
 ])
