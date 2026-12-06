@@ -1,7 +1,7 @@
 import styles from "./Profile.module.css";
 import Navbar from "../Navbar/Navbar";
 
-function Profile() {
+function Profile({ userId }) {
     return (
         <div className={styles.profileContainer}>
             <Navbar />
