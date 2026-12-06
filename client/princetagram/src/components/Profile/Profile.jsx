@@ -1,7 +1,10 @@
 import styles from "./Profile.module.css";
 import Navbar from "../Navbar/Navbar";
+import { useParams } from "react-router";
 
-function Profile({ userId }) {
+function Profile() {
+    const params = useParams();
+    const { userId } = params;
     return (
         <div className={styles.profileContainer}>
             <Navbar />
