@@ -5,6 +5,14 @@ function Profile() {
     return (
         <div className={styles.profileContainer}>
             <Navbar />
+            <div className={styles.timelineContainer}>
+                <div className={styles.userInfoContainer}>
+
+                </div>
+                <div className={styles.postsContainer}>
+                    
+                </div>
+            </div>
         </div>
     )
 }
