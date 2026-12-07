@@ -41,12 +41,17 @@ function Profile() {
         <div className={styles.profileContainer}>
             <Navbar />
             <div className={styles.timelineContainer}>
-                <div className={styles.userInfoContainer}>
+                {isLoading ? 
+                <Loading /> :
+                <>
+                    <div className={styles.userInfoContainer}>
 
-                </div>
-                <div className={styles.postsContainer}>
-                    
-                </div>
+                    </div>
+                    <div className={styles.postsContainer}>
+                        
+                    </div>
+                </>
+                }
             </div>
         </div>
     )
