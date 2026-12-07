@@ -1,4 +1,3 @@
-import { use } from "react";
 import styles from "./Navbar.module.css";
 import { Link, useOutletContext } from "react-router";
 
