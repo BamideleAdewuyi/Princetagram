@@ -1,12 +1,13 @@
 import styles from "./Profile.module.css";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
-import { useParams } from "react-router";
+import { useParams, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
 
 function Profile() {
     const params = useParams();
     const { userId } = params;
+    const { user } = useOutletContext();
 
     const [profile, setProfile] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
