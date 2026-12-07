@@ -1,12 +1,13 @@
 import styles from "./Profile.module.css";
 import Navbar from "../Navbar/Navbar";
 import { useParams } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function Profile() {
     const params = useParams();
     const { userId } = params;
 
+    
 
     return (
         <div className={styles.profileContainer}>
