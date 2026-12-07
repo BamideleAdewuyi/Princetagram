@@ -1,6 +1,6 @@
 import styles from "./Homepage.module.css";
 import { useEffect, useState } from "react";
-import { useNavigate, useOutletContext } from "react-router";
+import { useOutletContext } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
 import PostPreview from "../PostPreview/PostPreview";
@@ -15,14 +15,6 @@ function Homepage() {
     const [isLoading, setIsLoading] = useState(true);
     const [errors, setErrors] = useState([]);
     const [refreshKey, setRefreshKey] = useState(false);
-
-    const navigate = useNavigate();
-
-    useEffect(() => {
-            if (!user) {
-                navigate("/", { replace: true })
-            };
-        }, [user, navigate]);
 
     
     useEffect(() => {
