@@ -8,6 +8,34 @@ function Profile() {
     const params = useParams();
     const { userId } = params;
 
+    const [profile, setProfile] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        async function getProfile() {
+            try {
+                const token = localStorage.getItem("token");
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/posts/${userId}`, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}` },
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    setProfile(data.posts);
+                    setIsLoading(false);
+                } else {
+                    console.log("Timeline unavailable")
+                    setIsLoading(false);
+                }
+                
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        getProfile();
+    }, [userId])
 
     return (
         <div className={styles.profileContainer}>
