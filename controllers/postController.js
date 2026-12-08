@@ -39,8 +39,8 @@ async function postsByAuthorIdGet(req, res) {
   const authorId = Number(req.params.authorId);
   const user = await db.findUserById({ userId });
   if (user.friendIds.includes(authorId) || userId == authorId) {
-    const posts = await db.findPostsByAuthorId({ authorId });
-    return res.json({ posts: posts });
+    const profile = await db.findPostsByAuthorId({ authorId });
+    return res.json({ profile: profile });
   } else {
     return res.status(403).json({
       msg: "Not authorised"
