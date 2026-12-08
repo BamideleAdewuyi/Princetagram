@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 function Profile() {
     const params = useParams();
-    const { profileId } = params;
+    const { userId } = params;
     const { user } = useOutletContext();
 
     const [profile, setProfile] = useState([]);
@@ -17,7 +17,7 @@ function Profile() {
         async function getProfile() {
             try {
                 const token = localStorage.getItem("token");
-                const res = await fetch(`${import.meta.env.VITE_API_PORT}/posts/${profileId}`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/posts/${userId}`, {
                     method: "GET",
                     headers: { "Authorization": `Bearer ${token}` },
                 });
@@ -37,7 +37,7 @@ function Profile() {
             }
         }
         getProfile();
-    }, [profileId])
+    }, [userId])
 
     return (
         <div className={styles.profileContainer}>
