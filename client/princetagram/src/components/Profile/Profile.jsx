@@ -1,6 +1,7 @@
 import styles from "./Profile.module.css";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
+import PostPreview from "../PostPreview/PostPreview";
 import { useParams, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
 
