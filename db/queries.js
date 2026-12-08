@@ -54,6 +54,16 @@ async function findTimeline({ userId }) {
 }
 
 async function findPostsByAuthorId({ authorId }) {
+    const user = await prisma.user.findUnique({
+        where: {
+            id: authorId,
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+        }
+    });
     const posts = await prisma.post.findMany({
         where: {
             authorId: authorId,
@@ -62,13 +72,15 @@ async function findPostsByAuthorId({ authorId }) {
             postedAt: "desc",
         },
         include: {
-            author: { select: { id: true, username: true, avatar: true }  }, 
             comments: true, 
             likes: true,
         },
     })
 
-    return posts;
+    return {
+        user: user,
+        posts: posts,
+    }
 }
 
 module.exports = {
