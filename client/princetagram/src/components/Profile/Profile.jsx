@@ -25,7 +25,7 @@ function Profile() {
                 const data = await res.json();
 
                 if (res.ok) {
-                    setProfile(data.posts);
+                    setProfile(data.profile);
                     setIsLoading(false);
                 } else {
                     console.log("Timeline unavailable")
