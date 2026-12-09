@@ -48,7 +48,8 @@ function Profile() {
                 <Loading /> :
                 <>
                     <div className={styles.userInfoContainer}>
-
+                        <Avatar src={profile.user.avatar} styling={{ height: '3em', width: "3em" }}/>
+                        <h1 className={styles.usernameText}>{profile.user.username}</h1>
                     </div>
                     <div className={styles.postsContainer}>
                         
