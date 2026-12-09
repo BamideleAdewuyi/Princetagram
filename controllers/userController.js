@@ -45,8 +45,17 @@ const newUserPost = [
   })
 ];
 
+async function otherUsersGet(req, res) {
+  const id = Number(req.user.id);
+  const users = await db.findOtherUsers({ id });
+  return res.json(
+    { users: users },
+  );
+};
+
 module.exports = {
     userByIdGet,
     userByUserNameGet,
+    otherUsersGet,
     newUserPost,
 };
