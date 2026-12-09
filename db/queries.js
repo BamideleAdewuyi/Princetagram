@@ -26,6 +26,19 @@ async function findUserByUsername({ username }) {
     return user;
 }
 
+async function findOtherUsers({ id }) {
+    const users = await prisma.user.findMany({
+        where: { id : { not: id } },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+        }
+    });
+
+    return users;
+}
+
 async function createNewPost({ authorId, text }) {
     const post = await prisma.post.create({
         data: {
@@ -91,4 +104,5 @@ module.exports = {
     createNewPost,
     findTimeline,
     findPostsByAuthorId,
+    findOtherUsers,
 };
