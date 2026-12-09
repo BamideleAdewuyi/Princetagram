@@ -72,6 +72,7 @@ async function findPostsByAuthorId({ authorId }) {
             postedAt: "desc",
         },
         include: {
+            author:  { select: { id: true, username: true, avatar: true }  }, 
             comments: true, 
             likes: true,
         },
