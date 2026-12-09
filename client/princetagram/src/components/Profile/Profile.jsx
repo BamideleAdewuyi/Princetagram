@@ -52,7 +52,9 @@ function Profile() {
                         <h1 className={styles.usernameText}>{profile.user.username}</h1>
                     </div>
                     <div className={styles.postsContainer}>
-                        
+                        {profile.posts.length > 0 ? profile.posts.map((post, index) => (
+                        <PostPreview key={index} post={post}/>
+                        )) : <h2>No Posts Yet</h2>}
                     </div>
                 </>
                 }
