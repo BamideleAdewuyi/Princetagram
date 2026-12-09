@@ -1,0 +1,34 @@
+.profileContainer, .userInfoContainer {
+    display: flex;
+}
+
+.userInfoContainer {
+    flex-direction: column;
+    align-items: center;
+    position: sticky; top:0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.profileContainer, .timelineContainer {
+    width: 100%;
+}
+
+.usernameText {
+    color: rgb(240, 255, 255);
+}
+
+.profileContainer {
+    height: 100vh;
+}
+
+.timelineContainer {
+    overflow-y: auto;
+}
+
+.profileContainer {
+    overflow: hidden;
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
+}
