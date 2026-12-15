@@ -16,6 +16,7 @@ function FindFriends() {
 
     return(
         <div className={styles.findFriendsContainer}>
+            <Navbar />
 
         </div>
     )
