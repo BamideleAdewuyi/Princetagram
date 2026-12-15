@@ -1,5 +1,6 @@
 import styles from "./FindFriends.module.css";
 import Avatar from "../Avatar/Avatar";
+import Navbar from "../Navbar/Navbar";
 import { useEffect, useState } from "react";
 
 function FindFriends() {
