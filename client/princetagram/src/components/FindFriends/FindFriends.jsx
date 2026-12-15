@@ -5,8 +5,18 @@ import { useEffect, useState } from "react";
 function FindFriends() {
     const [otherUsers, setOtherUsers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    return(
 
+    useEffect(() => {
+        async function getOtherUsers() {
+            
+        }
+        getOtherUsers();
+    }, []);
+
+    return(
+        <div className={styles.findFriendsContainer}>
+
+        </div>
     )
 }
 
