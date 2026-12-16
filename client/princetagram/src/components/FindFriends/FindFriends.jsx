@@ -1,6 +1,7 @@
 import styles from "./FindFriends.module.css";
 import Avatar from "../Avatar/Avatar";
 import Navbar from "../Navbar/Navbar";
+import Loading from "../Loading/Loading";
 import { useEffect, useState } from "react";
 
 function FindFriends() {
@@ -30,7 +31,16 @@ function FindFriends() {
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
-
+            <div className={styles.accountsContainer}>
+                {isLoading ? 
+                        <Loading/> :
+                        otherUsers.map((user, index) => (
+                            <div className={styles.account}>
+                                <Avatar key={index} src={user.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                                <h2 className={styles.accountUsernameText}>{user.username}</h2>
+                            </div>
+                    ))}
+            </div>
         </div>
     )
 }
