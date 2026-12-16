@@ -1,6 +1,7 @@
 import './App.css'
 import { Outlet } from 'react-router'
 import { useEffect, useState } from 'react'
+import Loading from "./components/Loading/Loading.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -45,7 +46,7 @@ function App() {
   } else {
     return (
       <>
-        <h1>Loading</h1>
+        <Loading />
       </>
     )
   }
