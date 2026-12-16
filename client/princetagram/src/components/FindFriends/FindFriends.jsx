@@ -34,12 +34,13 @@ function FindFriends() {
             <div className={styles.accountsContainer}>
                 {isLoading ? 
                         <Loading/> :
+                        otherUsers.length > 0 ?
                         otherUsers.map((user, index) => (
                             <div className={styles.account}>
                                 <Avatar key={index} src={user.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
                                 <h2 className={styles.accountUsernameText}>{user.username}</h2>
                             </div>
-                    ))}
+                    )) : <h1 className={styles.noOtherUsersHeading}>There are no other users</h1>}
             </div>
         </div>
     )
