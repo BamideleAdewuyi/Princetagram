@@ -9,7 +9,20 @@ function FindFriends() {
 
     useEffect(() => {
         async function getOtherUsers() {
-            
+            const token = localStorage.getItem("token");
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/findOtherUsers`, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}` },
+                });
+            const data = await res.json();
+
+            if (res.ok) {
+                    setOtherUsers(data.users);
+                    setIsLoading(false);
+                } else {
+                    console.log("Users unavailable")
+                    setIsLoading(false);
+                }
         }
         getOtherUsers();
     }, []);
