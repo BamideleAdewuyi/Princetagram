@@ -32,10 +32,8 @@ function FindFriends() {
         getOtherUsers();
     }, []);
 
-    async function sendRequest(e) {
-        e.preventDefault();
+    async function sendRequest(receiverId) {
         const senderId = user.id;
-        const receiverId = e.target.id;
 
         const requestObj = { senderId, receiverId };
         const token = localStorage.getItem("token");
@@ -81,10 +79,11 @@ function FindFriends() {
                                 </div> :
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
-                                    <h3 className={styles.requestsReceivedText}>Accept Request</h3>
+                                    <button id={otherUser.id} className={styles.acceptRequestButton}>Accept Request</button>
+                                    <button id={otherUser.id} className={styles.declineRequestButton}>Decline Request</button>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
-                                    <button id={otherUser.id} className={styles.sendRequestButton} onClick={sendRequest}>Add</button>
+                                    <button className={styles.sendRequestButton} onClick={() => sendRequest(otherUser.id)}>Add</button>
                                 </div>
                                 }
                             </div>
