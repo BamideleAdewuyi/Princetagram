@@ -3,10 +3,13 @@ import Avatar from "../Avatar/Avatar";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 
 function FindFriends() {
     const [otherUsers, setOtherUsers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+
+    const { user } = useOutletContext();
 
     useEffect(() => {
         async function getOtherUsers() {
