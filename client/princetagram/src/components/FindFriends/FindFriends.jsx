@@ -55,7 +55,7 @@ function FindFriends() {
                                     <h3 className={styles.requestsReceivedText}>Accept Request</h3>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
-                                    <h3 className={styles.sendRequestReceivedText}>Send Friend Request</h3>
+                                    <button className={styles.sendRequestButton}>Add</button>
                                 </div>
                                 }
                             </div>
