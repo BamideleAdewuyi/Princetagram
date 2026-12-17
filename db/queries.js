@@ -106,6 +106,14 @@ async function sendFriendRequest({ senderId, receiverId }) {
             requestsSent: {
                 push: receiverId,
             }
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true
         }
     });
 
@@ -122,7 +130,6 @@ async function sendFriendRequest({ senderId, receiverId }) {
 
     return {
         sender: sender,
-        receiver: receiver
     };
 };
 
