@@ -8,8 +8,9 @@ import { useOutletContext } from "react-router";
 function FindFriends() {
     const [otherUsers, setOtherUsers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [errors, setErrors] = useState([]);
 
-    const { user } = useOutletContext();
+    const { user, setUser } = useOutletContext();
 
     useEffect(() => {
         async function getOtherUsers() {
@@ -33,11 +34,30 @@ function FindFriends() {
 
     async function sendRequest(e) {
         e.preventDefault();
+        const senderId = user.id;
+        const receiverId = e.target.id;
 
+        const requestObj = { senderId, receiverId };
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/friendRequest`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(requestObj)
+        })
 
+        const data = await res.json();
 
+        if (res.ok) {
+            console.log("Request sent");
+            setUser(data.newRequest.sender);
+        } else {
+            setErrors(data.errors);
+        }
 
-        
+        } catch (error) {
+            console.log(error);
+        }
     }
 
     return(
@@ -46,25 +66,25 @@ function FindFriends() {
             <div className={styles.accountsContainer}>
                 {isLoading ? 
                         <Loading/> :
-                        otherUsers.length > 0 ?
+                        otherUsers.length > 0 && user ?
                         otherUsers.map((otherUser, index) => (
-                            <div className={styles.account}>
-                                <Avatar key={index} src={otherUser.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                            <div key={index} className={styles.account}>
+                                <Avatar src={otherUser.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
                                 <h2 className={styles.accountUsernameText}>{otherUser.username}</h2>
                                 {user.friendIds.includes(otherUser.id) ?
                                 <div className={styles.isFriendContainer}>
                                     <h3 className={styles.isFriendText}>Friend</h3>
                                 </div> :
-                                user.requestsSent.includes(otherUser.id) &&
+                                user.requestsSent.includes(otherUser.id) ?
                                 <div className={styles.requestSentContainer}>
                                     <h3 className={styles.requestSentText}>Request Sent</h3>
-                                </div> ?
-                                user.requestsReceived.includes(otherUser.id) &&
+                                </div> :
+                                user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
                                     <h3 className={styles.requestsReceivedText}>Accept Request</h3>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
-                                    <button className={styles.sendRequestButton}>Add</button>
+                                    <button id={otherUser.id} className={styles.sendRequestButton} onClick={sendRequest}>Add</button>
                                 </div>
                                 }
                             </div>
