@@ -38,10 +38,10 @@ function FindFriends() {
                 {isLoading ? 
                         <Loading/> :
                         otherUsers.length > 0 ?
-                        otherUsers.map((user, index) => (
+                        otherUsers.map((otherUser, index) => (
                             <div className={styles.account}>
-                                <Avatar key={index} src={user.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
-                                <h2 className={styles.accountUsernameText}>{user.username}</h2>
+                                <Avatar key={index} src={otherUser.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                                <h2 className={styles.accountUsernameText}>{otherUser.username}</h2>
                             </div>
                     )) : 
                     <div className={styles.noOtherUsersContainer}>
