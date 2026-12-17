@@ -31,10 +31,6 @@ function FindFriends() {
         getOtherUsers();
     }, []);
 
-
-//   requestsSent
-//   requestsReceived
-//   friendIds 
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
