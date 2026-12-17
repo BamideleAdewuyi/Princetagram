@@ -8,5 +8,6 @@ userRouter.get('/user/:userId', passport.authenticate('jwt', {session: false}), 
 userRouter.get('/findOtherUsers', passport.authenticate('jwt', {session: false}), userController.otherUsersGet);
 
 userRouter.post('/user/new', userController.newUserPost);
+userRouter.post('/friendRequest', passport.authenticate('jwt', {session: false}), userController.friendRequestPost);
 
 module.exports = userRouter;
