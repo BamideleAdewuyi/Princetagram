@@ -97,6 +97,35 @@ async function findPostsByAuthorId({ authorId }) {
     }
 }
 
+async function sendFriendRequest({ senderId, receiverId }) {
+    const sender = await prisma.user.update({
+        where: {
+            id: senderId,
+        },
+        data: {
+            requestsSent: {
+                push: receiverId,
+            }
+        }
+    });
+
+    const receiver = await prisma.user.update({
+        where: {
+            id: receiverId,
+        },
+        data: {
+            requestsReceived: {
+                push: senderId,
+            }
+        }
+    });
+
+    return {
+        sender: sender,
+        receiver: receiver
+    };
+};
+
 module.exports = {
     createNewUser,
     findUserById,
@@ -105,4 +134,5 @@ module.exports = {
     findTimeline,
     findPostsByAuthorId,
     findOtherUsers,
+    sendFriendRequest,
 };
