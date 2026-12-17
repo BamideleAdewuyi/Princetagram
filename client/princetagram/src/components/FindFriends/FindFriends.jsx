@@ -31,6 +31,15 @@ function FindFriends() {
         getOtherUsers();
     }, []);
 
+    async function sendRequest(e) {
+        e.preventDefault();
+
+
+
+
+        
+    }
+
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
