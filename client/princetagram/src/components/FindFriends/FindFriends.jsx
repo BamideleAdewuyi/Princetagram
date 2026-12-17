@@ -31,6 +31,10 @@ function FindFriends() {
         getOtherUsers();
     }, []);
 
+
+//   requestsSent
+//   requestsReceived
+//   friendIds 
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
@@ -42,6 +46,22 @@ function FindFriends() {
                             <div className={styles.account}>
                                 <Avatar key={index} src={otherUser.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
                                 <h2 className={styles.accountUsernameText}>{otherUser.username}</h2>
+                                {user.friendIds.includes(otherUser.id) ?
+                                <div className={styles.isFriendContainer}>
+                                    <h3 className={styles.isFriendText}>Friend</h3>
+                                </div> :
+                                user.requestsSent.includes(otherUser.id) &&
+                                <div className={styles.requestSentContainer}>
+                                    <h3 className={styles.requestSentText}>Request Sent</h3>
+                                </div> ?
+                                user.requestsReceived.includes(otherUser.id) &&
+                                <div className={styles.requestsReceivedContainer}>
+                                    <h3 className={styles.requestsReceivedText}>Accept Request</h3>
+                                </div> :
+                                <div className={styles.sendRequestContainer}>
+                                    <h3 className={styles.sendRequestReceivedText}>Send Friend Request</h3>
+                                </div>
+                                }
                             </div>
                     )) : 
                     <div className={styles.noOtherUsersContainer}>
