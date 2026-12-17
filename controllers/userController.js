@@ -57,8 +57,8 @@ async function friendRequestPost(req, res) {
   const senderId = Number(req.body.senderId);
   const receiverId = Number(req.body.receiverId);
 
-  const sender = db.findUserById({ userId: senderId});
-  const receiver = db.findUserById({ userId: receiverId});
+  const sender = await db.findUserById({ userId: senderId});
+  const receiver = await db.findUserById({ userId: receiverId});
 
   if (sender.requestsSent.includes(receiverId) || receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
