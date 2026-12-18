@@ -95,7 +95,7 @@ function FindFriends() {
 
         if (res.ok) {
             console.log("Request declined");
-            setUser(data.declinedRequest.receiver);
+            setUser(data.declinedRequest);
         } else {
             setErrors(data.errors);
         }
