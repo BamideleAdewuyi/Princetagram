@@ -133,8 +133,26 @@ async function sendFriendRequest({ senderId, receiverId }) {
     };
 };
 
-async function acceptFriendRequest({ senderId, receiverId}) {
-    const sender = await db.user.update({
+async function acceptFriendRequest({ senderId, receiverId }) {
+    const { requestsSent } = await prisma.user.findUnique({
+        where: {
+            id: senderId,
+        },
+        select: {
+            requestsSent: true
+        },
+    });
+
+    const { requestsReceived } = await prisma.user.findUnique({
+        where: {
+            id: receiverId
+        },
+        select: {
+            requestsReceived: true,
+        },
+    });
+
+    const sender = await prisma.user.update({
         where: {
             id: senderId
         },
@@ -144,6 +162,20 @@ async function acceptFriendRequest({ senderId, receiverId}) {
             },
             friendIds: {
                 push: receiverId
+            }
+        },
+    });
+
+    const receiver = await prisma.user.update({
+        where: {
+            id: receiverId
+        },
+        data: {
+            requestsReceived: {
+                set: requestsReceived.filter((id) => id !== senderId),
+            },
+            friendIds: {
+                push: senderId
             }
         },
         select: {
@@ -156,22 +188,8 @@ async function acceptFriendRequest({ senderId, receiverId}) {
         }
     });
 
-    const receiver = await db.user.update({
-        where: {
-            id: receiverId
-        },
-        data: {
-            requestsReceived: {
-                set: requestsReceived.filter((id) => id !== senderId),
-            },
-            friendIds: {
-                push: senderId
-            }
-        },
-    });
-
     return {
-        sender: sender,
+        receiver: receiver,
     }
 }
 
