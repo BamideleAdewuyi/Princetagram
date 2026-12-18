@@ -78,7 +78,32 @@ function FindFriends() {
         } catch (error) {
             console.log(error);
         }
-    }
+    };
+
+    async function declineRequest(senderId) {
+        const declineObj = { senderId };
+        const token = localStorage.getItem("token");
+
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/declineRequest`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(declineObj)
+        })
+
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log("Request declined");
+            setUser(data.declinedRequest.receiver);
+        } else {
+            setErrors(data.errors);
+        }
+
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
     return(
         <div className={styles.findFriendsContainer}>
@@ -102,7 +127,7 @@ function FindFriends() {
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
                                     <button className={styles.acceptRequestButton} onClick={() => acceptRequest(otherUser.id)}>Accept</button>
-                                    <button className={styles.declineRequestButton}>Decline</button>
+                                    <button className={styles.declineRequestButton} onClick={() => declineRequest(otherUser.id)}>Decline</button>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
                                     <button className={styles.sendRequestButton} onClick={() => sendRequest(otherUser.id)}>Add</button>
