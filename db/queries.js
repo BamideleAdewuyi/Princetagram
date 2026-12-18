@@ -243,6 +243,7 @@ async function cancelFriendRequest({ senderId, receiverId }) {
     });
 
     return {
+        sender: sender,
         receiver: receiver,
     }
 }
