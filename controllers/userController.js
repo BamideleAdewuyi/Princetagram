@@ -91,6 +91,25 @@ async function acceptRequestPost(req, res) {
   );
 }
 
+async function declineRequestPost(req, res) {
+  const receiverId = Number(req.user.id);
+  const senderId = Number(req.body.senderId);
+
+  const sender = await db.findUserById({ userId: senderId});
+  const receiver = await db.findUserById({ userId: receiverId});
+  
+  if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
+    return res.status(400).json({
+        errors: ["Could not decline request"]
+      });
+  };
+
+  const declinedRequest = await db.declineFriendRequest({ senderId, receiverId });
+  return res.json(
+    { declinedRequest: declinedRequest },
+  );
+};
+
 module.exports = {
     userByIdGet,
     userByUserNameGet,
@@ -98,4 +117,5 @@ module.exports = {
     newUserPost,
     friendRequestPost,
     acceptRequestPost,
+    declineRequestPost,
 };
