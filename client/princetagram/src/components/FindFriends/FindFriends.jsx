@@ -132,7 +132,7 @@ function FindFriends() {
         }
     };
 
-    function openDialog() {
+    function openDialog(username) {
         setOpen(true);
     };
 
@@ -154,7 +154,7 @@ function FindFriends() {
                                 {user.friendIds.includes(otherUser.id) ?
                                 <div className={styles.isFriendContainer}>
                                     <Link className={styles.profileLink} to={`/profile/${otherUser.id}`}>Go to profile</Link>
-                                    <button className={styles.removeFriendButton} onClick={() => openDialog()}>Remove Friend</button>
+                                    <button className={styles.removeFriendButton} onClick={() => openDialog(otherUser.username)}>Remove Friend</button>
                                 </div> :
                                 user.requestsSent.includes(otherUser.id) ?
                                 <div className={styles.cancelRequestContainer}>
