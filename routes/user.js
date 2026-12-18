@@ -11,5 +11,6 @@ userRouter.post('/user/new', userController.newUserPost);
 userRouter.post('/friendRequest', passport.authenticate('jwt', {session: false}), userController.friendRequestPost);
 userRouter.post('/acceptRequest', passport.authenticate('jwt', {session: false}), userController.acceptRequestPost);
 userRouter.post('/declineRequest', passport.authenticate('jwt', {session: false}), userController.declineRequestPost);
+userRouter.post('/cancelRequest', passport.authenticate('jwt', {session: false}), userController.cancelRequestPost);
 
 module.exports = userRouter;
