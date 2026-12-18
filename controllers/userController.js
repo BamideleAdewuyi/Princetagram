@@ -73,15 +73,15 @@ async function friendRequestPost(req, res) {
 }
 
 async function acceptRequestPost(req, res) {
-  const senderId = Number(req.user.id);
-  const receiverId = Number(req.body.receiverId);
+  const receiverId = Number(req.user.id);
+  const senderId = Number(req.body.senderId);
 
   const sender = await db.findUserById({ userId: senderId});
   const receiver = await db.findUserById({ userId: receiverId});
 
   if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
-        errors: ["Could accept request"]
+        errors: ["Could not accept request"]
       });
   };
 
