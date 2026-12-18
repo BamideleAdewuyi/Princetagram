@@ -123,6 +123,7 @@ function FindFriends() {
                                 user.requestsSent.includes(otherUser.id) ?
                                 <div className={styles.requestSentContainer}>
                                     <h3 className={styles.requestSentText}>Request Sent</h3>
+                                    <button className={styles.cancelRequestButton}>Cancel Request</button>
                                 </div> :
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
