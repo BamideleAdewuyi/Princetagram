@@ -132,6 +132,12 @@ function FindFriends() {
         }
     };
 
+    function openDialog() {
+        if (!open) {
+            setOpen(true);
+        }
+    };
+
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
