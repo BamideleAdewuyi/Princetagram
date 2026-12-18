@@ -79,8 +79,8 @@ function FindFriends() {
                                 </div> :
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
-                                    <button id={otherUser.id} className={styles.acceptRequestButton}>Accept Request</button>
-                                    <button id={otherUser.id} className={styles.declineRequestButton}>Decline Request</button>
+                                    <button className={styles.acceptRequestButton}>Accept</button>
+                                    <button className={styles.declineRequestButton}>Decline</button>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
                                     <button className={styles.sendRequestButton} onClick={() => sendRequest(otherUser.id)}>Add</button>
