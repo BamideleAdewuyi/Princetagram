@@ -33,9 +33,7 @@ function FindFriends() {
     }, []);
 
     async function sendRequest(receiverId) {
-        const senderId = user.id;
-
-        const requestObj = { senderId, receiverId };
+        const requestObj = { receiverId };
         const token = localStorage.getItem("token");
         try {
             const res = await fetch(`${import.meta.env.VITE_API_PORT}/friendRequest`, {
@@ -49,6 +47,30 @@ function FindFriends() {
         if (res.ok) {
             console.log("Request sent");
             setUser(data.newRequest.sender);
+        } else {
+            setErrors(data.errors);
+        }
+
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    async function acceptRequest(senderId) {
+        const acceptObj = { senderId };
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/acceptRequest`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(acceptObj)
+        })
+
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log("Request accepted");
+            setUser(data.newFriend.receiver);
         } else {
             setErrors(data.errors);
         }
@@ -79,7 +101,7 @@ function FindFriends() {
                                 </div> :
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
-                                    <button className={styles.acceptRequestButton}>Accept</button>
+                                    <button className={styles.acceptRequestButton} onClick={() => acceptRequest(otherUser.id)}>Accept</button>
                                     <button className={styles.declineRequestButton}>Decline</button>
                                 </div> :
                                 <div className={styles.sendRequestContainer}>
