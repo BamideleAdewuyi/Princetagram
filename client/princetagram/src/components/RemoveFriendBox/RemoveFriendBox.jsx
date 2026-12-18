@@ -1,7 +1,7 @@
 import styles from "./RemoveFriendBox.module.css";
 import { useRef, useEffect } from "react";
 
-function RemoveFriendBox({ userId, open, closeBox, handleClick }) {
+function RemoveFriendBox({ userId, open, closeBox, handleClick, username }) {
     const dialogRef = useRef();
     useEffect(() => {
         if (dialogRef.current) {
@@ -16,7 +16,7 @@ function RemoveFriendBox({ userId, open, closeBox, handleClick }) {
     return(
         <div className={styles.removeFriendBoxContainer}>
             <dialog ref={dialogRef}>
-                <h4 className={styles.areYouSureHeading}>Are you sure you want to delete this friend?</h4>
+                <h4 className={styles.areYouSureHeading}>Are you sure you want to delete {username}?</h4>
                 <div className={styles.removeButtonsContainer}>
                     <button className={styles.confirmDeleteButton}>Delete</button>
                     <button className={styles.cancelDeleteButton} onClick={() => closeBox()}>Cancel</button>
