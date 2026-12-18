@@ -106,7 +106,26 @@ async function declineRequestPost(req, res) {
 
   const declinedRequest = await db.cancelFriendRequest({ senderId, receiverId });
   return res.json(
-    { declinedRequest: declinedRequest },
+    { declinedRequest: declinedRequest.receiver },
+  );
+};
+
+async function cancelRequestPost(req, res) {
+  const receiverId = Number(req.body.senderId);
+  const senderId = Number(req.user.id);
+
+  const sender = await db.findUserById({ userId: senderId});
+  const receiver = await db.findUserById({ userId: receiverId});
+  
+  if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
+    return res.status(400).json({
+        errors: ["Could not cancel request"]
+      });
+  };
+
+  const cancelledRequest = await db.cancelFriendRequest({ senderId, receiverId });
+  return res.json(
+    { cancelledRequest: cancelledRequest.sender },
   );
 };
 
@@ -118,4 +137,5 @@ module.exports = {
     friendRequestPost,
     acceptRequestPost,
     declineRequestPost,
+    cancelRequestPost,
 };
