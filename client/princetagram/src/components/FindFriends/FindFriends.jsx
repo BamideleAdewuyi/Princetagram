@@ -105,6 +105,31 @@ function FindFriends() {
         }
     };
 
+    async function cancelRequest(receiverId) {
+        const cancelObj = { receiverId };
+        const token = localStorage.getItem("token");
+
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/cancelRequest`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(cancelObj)
+        })
+
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log("Request cancelled");
+            setUser(data.cancelledRequest);
+        } else {
+            setErrors(data.errors);
+        }
+
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
     return(
         <div className={styles.findFriendsContainer}>
             <Navbar />
@@ -122,7 +147,7 @@ function FindFriends() {
                                 </div> :
                                 user.requestsSent.includes(otherUser.id) ?
                                 <div className={styles.cancelRequestContainer}>
-                                    <button className={styles.cancelRequestButton}>Cancel Request</button>
+                                    <button className={styles.cancelRequestButton} onClick={() => cancelRequest(otherUser.id)}>Cancel Request</button>
                                 </div> :
                                 user.requestsReceived.includes(otherUser.id) ?
                                 <div className={styles.requestsReceivedContainer}>
