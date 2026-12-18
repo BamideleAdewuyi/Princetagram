@@ -133,9 +133,11 @@ function FindFriends() {
     };
 
     function openDialog() {
-        if (!open) {
-            setOpen(true);
-        }
+        setOpen(true);
+    };
+
+    function closeBox() {
+        setOpen(false);
     };
 
     return(
