@@ -133,6 +133,48 @@ async function sendFriendRequest({ senderId, receiverId }) {
     };
 };
 
+async function acceptFriendRequest({ senderId, receiverId}) {
+    const sender = await db.user.update({
+        where: {
+            id: senderId
+        },
+        data: {
+            requestsSent: {
+                set: requestsSent.filter((id) => id !== receiverId),
+            },
+            friendIds: {
+                push: receiverId
+            }
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true
+        }
+    });
+
+    const receiver = await db.user.update({
+        where: {
+            id: receiverId
+        },
+        data: {
+            requestsReceived: {
+                set: requestsReceived.filter((id) => id !== senderId),
+            },
+            friendIds: {
+                push: senderId
+            }
+        },
+    });
+
+    return {
+        sender: sender,
+    }
+}
+
 module.exports = {
     createNewUser,
     findUserById,
@@ -142,4 +184,5 @@ module.exports = {
     findPostsByAuthorId,
     findOtherUsers,
     sendFriendRequest,
+    acceptFriendRequest,
 };
