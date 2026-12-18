@@ -1,5 +1,17 @@
-function RemoveFriendBox() {
+import styles from "./RemoveFriendBox.module.css";
 
+function RemoveFriendBox({ userId, open, closeBox, handleClick }) {
+    return(
+        <div className={styles.removeFriendBoxContainer}>
+            <dialog>
+                <h4 className={styles.areYouSureHeading}>Are you sure you want to delete this friend?</h4>
+                <div className={styles.removeButtonsContainer}>
+                    <button className={styles.confirmDeleteButton}>Delete</button>
+                    <button className={styles.cancelDeleteButton} onClick={() => closeBox()}>Cancel</button>
+                </div>
+            </dialog>
+        </div>
+    )
 }
 
 export default RemoveFriendBox;
