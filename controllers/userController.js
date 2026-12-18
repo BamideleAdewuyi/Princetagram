@@ -104,7 +104,7 @@ async function declineRequestPost(req, res) {
       });
   };
 
-  const declinedRequest = await db.declineFriendRequest({ senderId, receiverId });
+  const declinedRequest = await db.cancelFriendRequest({ senderId, receiverId });
   return res.json(
     { declinedRequest: declinedRequest },
   );
