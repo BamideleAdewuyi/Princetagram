@@ -155,7 +155,7 @@ function FindFriends() {
                                 <div className={styles.isFriendContainer}>
                                     <Link className={styles.profileLink} to={`/profile/${otherUser.id}`}>Go to profile</Link>
                                     <button className={styles.removeFriendButton} onClick={() => openDialog()}>Remove Friend</button>
-                                    <RemoveFriendBox open={open} closeBox={closeBox} name={otherUser.username} />
+                                    <RemoveFriendBox open={open} closeBox={closeBox} />
                                 </div> :
                                 user.requestsSent.includes(otherUser.id) ?
                                 <div className={styles.cancelRequestContainer}>
