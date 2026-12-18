@@ -2,6 +2,17 @@ import styles from "./RemoveFriendBox.module.css";
 import { useRef, useEffect } from "react";
 
 function RemoveFriendBox({ userId, open, closeBox, handleClick }) {
+    const dialogRef = useRef();
+    useEffect(() => {
+        if (dialogRef.current) {
+            if (open) {
+                dialogRef.current.showModal();
+            } else {
+                dialogRef.current.close();
+            }
+        }
+    }, [open]);
+    
     return(
         <div className={styles.removeFriendBoxContainer}>
             <dialog>
