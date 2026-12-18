@@ -1,4 +1,5 @@
 import styles from "./RemoveFriendBox.module.css";
+import { useRef, useEffect } from "react";
 
 function RemoveFriendBox({ userId, open, closeBox, handleClick }) {
     return(
