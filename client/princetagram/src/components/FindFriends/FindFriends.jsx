@@ -3,7 +3,7 @@ import Avatar from "../Avatar/Avatar";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router";
+import { useOutletContext, Link } from "react-router";
 
 function FindFriends() {
     const [otherUsers, setOtherUsers] = useState([]);
