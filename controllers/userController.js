@@ -54,7 +54,7 @@ async function otherUsersGet(req, res) {
 };
 
 async function friendRequestPost(req, res) {
-  const senderId = Number(req.body.senderId);
+  const senderId = Number(req.user.id);
   const receiverId = Number(req.body.receiverId);
 
   const sender = await db.findUserById({ userId: senderId});
