@@ -111,7 +111,7 @@ async function declineRequestPost(req, res) {
 };
 
 async function cancelRequestPost(req, res) {
-  const receiverId = Number(req.body.senderId);
+  const receiverId = Number(req.body.receiverId);
   const senderId = Number(req.user.id);
 
   const sender = await db.findUserById({ userId: senderId});
