@@ -9,5 +9,6 @@ userRouter.get('/findOtherUsers', passport.authenticate('jwt', {session: false})
 
 userRouter.post('/user/new', userController.newUserPost);
 userRouter.post('/friendRequest', passport.authenticate('jwt', {session: false}), userController.friendRequestPost);
+userRouter.post('/acceptRequest', passport.authenticate('jwt', {session: false}), userController.acceptRequestPost);
 
 module.exports = userRouter;
