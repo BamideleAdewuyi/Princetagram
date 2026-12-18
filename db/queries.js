@@ -221,6 +221,14 @@ async function cancelFriendRequest({ senderId, receiverId }) {
                 set: requestsSent.filter((id) => id !== receiverId),
             },
         },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true,
+        },
     });
 
     const receiver = await prisma.user.update({
