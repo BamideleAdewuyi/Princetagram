@@ -184,8 +184,62 @@ async function acceptFriendRequest({ senderId, receiverId }) {
             avatar: true,
             requestsSent: true,
             requestsReceived: true,
-            friendIds: true
-        }
+            friendIds: true,
+        },
+    });
+
+    return {
+        receiver: receiver,
+    }
+}
+
+async function declineFriendRequest({ senderId, receiverId }) {
+    const { requestsSent } = await prisma.user.findUnique({
+        where: {
+            id: senderId,
+        },
+        select: {
+            requestsSent: true
+        },
+    });
+
+    const { requestsReceived } = await prisma.user.findUnique({
+        where: {
+            id: receiverId
+        },
+        select: {
+            requestsReceived: true,
+        },
+    });
+
+    const sender = await prisma.user.update({
+        where: {
+            id: senderId
+        },
+        data: {
+            requestsSent: {
+                set: requestsSent.filter((id) => id !== receiverId),
+            },
+        },
+    });
+
+    const receiver = await prisma.user.update({
+        where: {
+            id: receiverId
+        },
+        data: {
+            requestsReceived: {
+                set: requestsReceived.filter((id) => id !== senderId),
+            },
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true,
+        },
     });
 
     return {
@@ -203,4 +257,5 @@ module.exports = {
     findOtherUsers,
     sendFriendRequest,
     acceptFriendRequest,
+    declineFriendRequest,
 };
