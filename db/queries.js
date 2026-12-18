@@ -193,7 +193,7 @@ async function acceptFriendRequest({ senderId, receiverId }) {
     }
 }
 
-async function declineFriendRequest({ senderId, receiverId }) {
+async function cancelFriendRequest({ senderId, receiverId }) {
     const { requestsSent } = await prisma.user.findUnique({
         where: {
             id: senderId,
@@ -257,5 +257,5 @@ module.exports = {
     findOtherUsers,
     sendFriendRequest,
     acceptFriendRequest,
-    declineFriendRequest,
+    cancelFriendRequest,
 };
