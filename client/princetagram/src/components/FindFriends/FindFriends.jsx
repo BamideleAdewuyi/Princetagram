@@ -135,6 +135,7 @@ function FindFriends() {
 
     function openDialog(username) {
         setOpen(true);
+        setUsername(username);
     };
 
     function closeBox() {
@@ -170,7 +171,7 @@ function FindFriends() {
                                     <button className={styles.sendRequestButton} onClick={() => sendRequest(otherUser.id)}>Add</button>
                                 </div>
                                 }
-                                <RemoveFriendBox open={open} closeBox={closeBox} />
+                                <RemoveFriendBox open={open} closeBox={closeBox} username={username} />
                             </div>
                     )) : 
                     <div className={styles.noOtherUsersContainer}>
