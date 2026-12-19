@@ -257,7 +257,7 @@ async function cancelFriendRequest({ senderId, receiverId }) {
 }
 
 async function deleteFriend({ userId, friendId }) {
-    const { userFriends } = await prisma.user.findUnique({
+    const { friendIds: userFriends } = await prisma.user.findUnique({
         where: {
             id: userId,
         },
@@ -266,7 +266,7 @@ async function deleteFriend({ userId, friendId }) {
         },
     });
 
-    const { friendFriends } = await prisma.user.findUnique({
+    const { friendIds: friendFriends } = await prisma.user.findUnique({
         where: {
             id: friendId,
         },
