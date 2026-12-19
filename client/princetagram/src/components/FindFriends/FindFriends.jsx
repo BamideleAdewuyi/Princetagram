@@ -150,6 +150,7 @@ function FindFriends() {
         if (res.ok) {
             console.log("Friend deleted");
             setUser(data.deletedFriend);
+            setOpen(false);
         } else {
             setErrors(data.errors);
         }
