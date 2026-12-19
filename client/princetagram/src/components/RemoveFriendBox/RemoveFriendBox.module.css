@@ -1,0 +1,23 @@
+.removeFriendDialog[open] {
+    display: flex;
+    position: absolute;
+    top: 40%;
+    left: 40%;
+    width: 30em;
+    height: 7em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(240, 255, 255);
+    color: rgb(55, 24, 89);
+    border-radius: 10px;
+}
+
+.confirmDeleteButton, .cancelDeleteButton {
+    color: rgb(240, 255, 255);
+    background-color: rgb(55, 24, 89);
+    width: 7em;
+    height: 3em;
+    border-radius: 10px;
+    margin: 1em;
+}
