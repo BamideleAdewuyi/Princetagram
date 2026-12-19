@@ -12,6 +12,7 @@ function FindFriends() {
     const [errors, setErrors] = useState([]);
     const [open, setOpen] = useState(false);
     const [username, setUsername] = useState("");
+    const [friendId, setFriendId] = useState("");
 
     const { user, setUser } = useOutletContext();
 
