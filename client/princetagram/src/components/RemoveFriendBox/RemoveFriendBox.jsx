@@ -15,7 +15,7 @@ function RemoveFriendBox({ userId, open, closeBox, handleClick, username }) {
 
     return(
         <div className={styles.removeFriendBoxContainer}>
-            <dialog ref={dialogRef}>
+            <dialog className={styles.removeFriendDialog} ref={dialogRef}>
                 <h4 className={styles.areYouSureHeading}>Are you sure you want to delete {username}?</h4>
                 <div className={styles.removeButtonsContainer}>
                     <button className={styles.confirmDeleteButton}>Delete</button>
