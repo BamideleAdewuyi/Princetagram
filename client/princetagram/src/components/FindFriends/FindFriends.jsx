@@ -198,7 +198,7 @@ function FindFriends() {
                                     <button className={styles.sendRequestButton} onClick={() => sendRequest(otherUser.id)}>Add</button>
                                 </div>
                                 }
-                                <RemoveFriendBox open={open} closeBox={closeBox} username={username} />
+                                <RemoveFriendBox open={open} closeBox={closeBox} username={username} friendId={friendId} />
                             </div>
                     )) : 
                     <div className={styles.noOtherUsersContainer}>
