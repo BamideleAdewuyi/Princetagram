@@ -256,6 +256,66 @@ async function cancelFriendRequest({ senderId, receiverId }) {
     }
 }
 
+async function deleteFriend({ userId, friendId }) {
+    const { userFriends } = await prisma.user.findUnique({
+        where: {
+            id: userId,
+        },
+        select: {
+            friendIds: true
+        },
+    });
+
+    const { friendFriends } = await prisma.user.findUnique({
+        where: {
+            id: friendId,
+        },
+        select: {
+            friendIds: true
+        },
+    });
+
+    const user = await prisma.user.update({
+        where: {
+            id: userId,
+        },
+        data: {
+            friendIds: {
+                set: userFriends.filter((id) => id != friendId),
+            },
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true,
+        },
+    });
+
+    const friend = await prisma.user.update({
+        where: {
+            id: friendId,
+        },
+        data: {
+            friendIds: {
+                set: friendFriends.filter((id) => id != userId),
+            },
+        },
+        select: {
+            id: true, 
+            username: true,
+            avatar: true,
+            requestsSent: true,
+            requestsReceived: true,
+            friendIds: true,
+        },
+    });
+
+    return user;
+}
+
 module.exports = {
     createNewUser,
     findUserById,
@@ -267,4 +327,5 @@ module.exports = {
     sendFriendRequest,
     acceptFriendRequest,
     cancelFriendRequest,
+    deleteFriend,
 };
