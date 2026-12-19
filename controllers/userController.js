@@ -62,7 +62,7 @@ async function friendRequestPost(req, res) {
 
   if (sender.requestsSent.includes(receiverId) || receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
-        errors: ["Could not send request"]
+        errors: ["Could not send request"],
       });
   };
 
@@ -81,7 +81,7 @@ async function acceptRequestPost(req, res) {
 
   if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
-        errors: ["Could not accept request"]
+        errors: ["Could not accept request"],
       });
   };
 
@@ -100,7 +100,7 @@ async function declineRequestPost(req, res) {
   
   if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
-        errors: ["Could not decline request"]
+        errors: ["Could not decline request"],
       });
   };
 
@@ -119,13 +119,32 @@ async function cancelRequestPost(req, res) {
   
   if (!sender.requestsSent.includes(receiverId) || !receiver.requestsReceived.includes(senderId)) {
     return res.status(400).json({
-        errors: ["Could not cancel request"]
+        errors: ["Could not cancel request"],
       });
   };
 
   const cancelledRequest = await db.cancelFriendRequest({ senderId, receiverId });
   return res.json(
     { cancelledRequest: cancelledRequest.sender },
+  );
+};
+
+async function deleteFriendPost(req, res) {
+  const userId = Number(req.user.id);
+  const friendId = Number(req.body.friendId);
+
+  const user = await db.findUserById({ userId });
+  const friend = await db.findUserById({ userId: friendId });
+
+  if (!user.friendIds.includes(friendId) || !friend.friendIds.includes(userId)) {
+    return res.status(400).json({
+        errors: ["Could not delete friend"],
+      });
+  };
+
+  const deletedFriend = await db.deleteFriend({ userId, friendId });
+  return res.json(
+    { deletedFriend: deletedFriend },
   );
 };
 
@@ -138,4 +157,5 @@ module.exports = {
     acceptRequestPost,
     declineRequestPost,
     cancelRequestPost,
+    deleteFriendPost,
 };
