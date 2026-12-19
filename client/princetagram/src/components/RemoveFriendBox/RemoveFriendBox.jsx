@@ -1,7 +1,7 @@
 import styles from "./RemoveFriendBox.module.css";
 import { useRef, useEffect } from "react";
 
-function RemoveFriendBox({ userId, open, closeBox, handleClick, username }) {
+function RemoveFriendBox({ userId, open, closeBox, handleClick, username, friendId }) {
     const dialogRef = useRef();
     useEffect(() => {
         if (dialogRef.current) {
