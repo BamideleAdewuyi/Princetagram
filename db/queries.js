@@ -39,6 +39,27 @@ async function findOtherUsers({ id }) {
     return users;
 }
 
+async function findFriends({ id }) {
+    const { friendIds } = await prisma.user.findUnique({
+        where: {
+            id: id,
+        },
+        select: {
+            friendIds: true,
+        },
+    });
+
+    const friends = await prisma.user.findMany({
+        where: {
+            id: {
+                in: friendIds,
+            }
+        }
+    });
+
+    return friends;
+}
+
 async function createNewPost({ authorId, text }) {
     const post = await prisma.post.create({
         data: {
@@ -328,4 +349,5 @@ module.exports = {
     acceptFriendRequest,
     cancelFriendRequest,
     deleteFriend,
+    findFriends,
 };
