@@ -7,6 +7,14 @@ import { useEffect, useState } from "react";
 import { useOutletContext, Link } from "react-router";
 
 function Friends() {
+    const [friends, setFriends] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [errors, setErrors] = useState([]);
+    const [open, setOpen] = useState(false);
+    const [username, setUsername] = useState("");
+    const [friendId, setFriendId] = useState("");
+
+    const { user, setUser } = useOutletContext();
     return(
        <div className={styles.friendsContainer}>
 
