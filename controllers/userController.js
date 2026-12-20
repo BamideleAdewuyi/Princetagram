@@ -53,6 +53,14 @@ async function otherUsersGet(req, res) {
   );
 };
 
+async function friendsGet(req, res) {
+  const id = Number(req.user.id);
+  const friends = await db.findFriends({ id });
+  return res.json(
+    { friends: friends }
+  );
+};
+
 async function friendRequestPost(req, res) {
   const senderId = Number(req.user.id);
   const receiverId = Number(req.body.receiverId);
@@ -152,6 +160,7 @@ module.exports = {
     userByIdGet,
     userByUserNameGet,
     otherUsersGet,
+    friendsGet,
     newUserPost,
     friendRequestPost,
     acceptRequestPost,
