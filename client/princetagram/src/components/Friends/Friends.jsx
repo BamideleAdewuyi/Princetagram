@@ -34,7 +34,7 @@ function Friends() {
                 }
         }
         getFriends();
-    }, []);
+    }, [user]);
 
     async function deleteFriend(friendId) {
         const deleteObj = { friendId };
