@@ -5,6 +5,7 @@ import CreateAccount from '../CreateAccount/CreateAccount'
 import Homepage from '../Homepage/Homepage'
 import Profile from '../Profile/Profile'
 import FindFriends from '../FindFriends/FindFriends'
+import Friends from '../Friends/Friends'
 
 
 const router = createBrowserRouter([
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
         {path: "/home", element: <Homepage />},
         {path: "/profile/:userId", element: <Profile />},
         {path: "/findFriends", element: <FindFriends />},
+        {path: "/friends", element: <Friends />},
     ]
   }
 ])
