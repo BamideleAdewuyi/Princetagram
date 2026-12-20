@@ -23,9 +23,14 @@
     align-content: flex-start;
 }
 
-.noFriendsContainer, .friendContainer {
+.friendContainer {
     justify-content: center;
     align-items: center;
+}
+
+.noFriendsContainer {
+    align-content: center;
+    justify-items: center;
 }
 
 .noFriendsContainer {
