@@ -17,7 +17,7 @@ function Friends() {
     const { user, setUser } = useOutletContext();
 
     useEffect(() => {
-        async function getOtherUsers() {
+        async function getFriends() {
             const token = localStorage.getItem("token");
             const res = await fetch(`${import.meta.env.VITE_API_PORT}/friends`, {
                     method: "GET",
@@ -33,7 +33,7 @@ function Friends() {
                     setIsLoading(false);
                 }
         }
-        getOtherUsers();
+        getFriends();
     }, []);
 
     async function deleteFriend(friendId) {
