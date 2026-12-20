@@ -36,6 +36,42 @@ function Friends() {
         getOtherUsers();
     }, []);
 
+    async function deleteFriend(friendId) {
+        const deleteObj = { friendId };
+        const token = localStorage.getItem("token");
+
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/deleteFriend`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(deleteObj),
+        })
+
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log("Friend deleted");
+            setUser(data.deletedFriend);
+            setOpen(false);
+        } else {
+            setErrors(data.errors);
+        }
+
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    function openDialog(username, friendId) {
+        setOpen(true);
+        setUsername(username);
+        setFriendId(friendId);
+    };
+
+    function closeBox() {
+        setOpen(false);
+    };
+
     return(
        <div className={styles.friendsContainer}>
             <Navbar />
