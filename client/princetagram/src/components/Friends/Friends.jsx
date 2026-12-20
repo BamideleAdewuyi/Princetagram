@@ -38,7 +38,27 @@ function Friends() {
 
     return(
        <div className={styles.friendsContainer}>
-
+            <Navbar />
+            <div className={styles.accountsContainer}>
+                {isLoading ? 
+                        <Loading/> :
+                        friends.length > 0 && user ?
+                        friends.map((friend, index) => (
+                            <div key={index} className={styles.account}>
+                                <Avatar src={friend.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                                <h2 className={styles.accountUsernameText}>{friend.username}</h2>
+                                <div className={styles.friendContainer}>
+                                    <Link className={styles.profileLink} to={`/profile/${friend.id}`}>Go to profile</Link>
+                                    <button className={styles.removeFriendButton} onClick={() => openDialog(friend.username, friend.id)}>Remove Friend</button>
+                                </div>
+                                <RemoveFriendBox open={open} closeBox={closeBox} username={username} friendId={friendId} handleClick={deleteFriend} />
+                            </div>
+                    )) : 
+                    <div className={styles.noFriendsContainer}>
+                        <h1 className={styles.noFriendsHeading}>You have no friends</h1>
+                    </div>
+                    }
+            </div>
        </div>
     )
 };
