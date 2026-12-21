@@ -12,6 +12,13 @@ async function createNewUser({ avatar, username, password, profilePicture }) {
     return user;
 }
 
+async function findPostById({ postId }) {
+    const post = await prisma.post.findUnique({
+        where: { id: postId },
+    });
+    return post;
+}
+
 async function findUserById({ userId }) {
     const user = await prisma.user.findUnique({
         where: { id: userId }
@@ -350,4 +357,5 @@ module.exports = {
     cancelFriendRequest,
     deleteFriend,
     findFriends,
+    findPostById,
 };
