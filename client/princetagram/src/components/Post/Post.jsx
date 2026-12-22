@@ -6,6 +6,7 @@ import { useParams, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
 
 function Post() {
+    const params = useParams();
     return (
         <div className={styles.postContainer}>
 
