@@ -7,6 +7,9 @@ import { useEffect, useState } from "react";
 
 function Post() {
     const params = useParams();
+    const { postId } = params;
+
+    
     return (
         <div className={styles.postContainer}>
 
