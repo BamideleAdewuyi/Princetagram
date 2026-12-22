@@ -8,9 +8,36 @@ import { useEffect, useState } from "react";
 function Post() {
     const params = useParams();
     const { postId } = params;
-    const [post, setPost] = useState("");
+    const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
 
+    useEffect(() => {
+        async function getPost() {
+            try {
+                const token = localStorage.getItem("token");
+
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/posts/${postId}`, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}` },
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    setPost(data.post);
+                    setIsLoading(false);
+                } else {
+                    console.log("Post unavailable")
+                    setIsLoading(false);
+                }
+
+
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        getPost();
+    }, [postId]);
     
     return (
         <div className={styles.postContainer}>
