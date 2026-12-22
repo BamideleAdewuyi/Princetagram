@@ -39,3 +39,7 @@
     padding-bottom: 1em;
     padding-left: 5em;
 }
+
+.userLink, .postLink {
+    text-decoration: none;
+}
