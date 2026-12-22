@@ -10,7 +10,7 @@ function PostPreview({ post }) {
 
     return(
         <div className={styles.postPreviewContainer}>
-            <Link className={styles.userLink}>
+            <Link className={styles.userLink} to={`/profile/${post.authorId}`}>
                 <div className={styles.postPreviewUserInfo}>
                     <Avatar src={avatar} styling={{ height: '3em', width: "3em" }}/>
                     <p className={styles.postPreviewUsername}>{username}</p>
