@@ -42,6 +42,7 @@ function Post() {
     if (!isLoading && post) {
         return (
             <div className={styles.postContainer}>
+                <Navbar />
                 <div className={styles.userInfoContainer}>
                     
                 </div>
