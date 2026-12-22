@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 function Post() {
     const params = useParams();
     const { postId } = params;
+    const [post, setPost] = useState("");
+    const [isLoading, setIsLoading] = useState(true);
 
     
     return (
