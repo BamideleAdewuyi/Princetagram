@@ -14,7 +14,7 @@ function PostPreview({ post }) {
                 <Avatar src={avatar} styling={{ height: '3em', width: "3em" }}/>
                 <p className={styles.postPreviewUsername}>{username}</p>
             </div>
-            <Link className={styles.postLink}>
+            <Link className={styles.postLink} to={`/post/${post.id}`}>
                 <p className={styles.postPreviewText}>{post.text}</p>
                 <div className={styles.postInteractionsContainer}>
                     {post.likes.length == 1 ? 
