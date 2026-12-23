@@ -65,6 +65,12 @@ function Post() {
                             <p className={styles.postDate}>{new Date(post.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"})}</p>
                         </div>
                     </div>
+                    <div className={styles.commentFormContainer}>
+                        <form className={styles.commentForm}>
+                                <textarea className={styles.commentFormTextArea} name= "comment" placeholder="New comment" type="text" />
+                                <button className={styles.commentFormButton} type="submit">Comment</button>
+                        </form>
+                    </div>
                     <div className={styles.commentsContainer}>
                             <h2 className={styles.postCommentHeading}>Comments</h2>
                     </div>
