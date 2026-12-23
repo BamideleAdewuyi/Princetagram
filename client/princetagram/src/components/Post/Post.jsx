@@ -45,10 +45,12 @@ function Post() {
                 <Navbar />
                 <div className={styles.postInfoAndCommentsContainer}>
                     <div className={styles.postInfoContainer}>
-                        <div className={styles.userInfoContainer}>
-                            <Avatar src={post.author.avatar} styling={{ height: '9em', width: "9em" }}/>
-                            <h1 className={styles.postUsername}>{post.author.username}</h1>
-                        </div>
+                        <Link className={styles.authorLink} to={`/profile/${post.author.id}`}>
+                            <div className={styles.userInfoContainer}>
+                                <Avatar src={post.author.avatar} styling={{ height: '9em', width: "9em" }}/>
+                                <h1 className={styles.postUsername}>{post.author.username}</h1>
+                            </div>
+                        </Link>
                         <div className={styles.postTextContainer}>
                             <p className={styles.postText}>{post.text}</p>
                         </div>
