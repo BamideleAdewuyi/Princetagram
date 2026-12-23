@@ -43,20 +43,22 @@ function Post() {
         return (
             <div className={styles.postContainer}>
                 <Navbar />
-                <div className={styles.userInfoContainer}>
-                    
-                </div>
-                <div className={styles.postTextContainer}>
-    
-                </div>
-                <div className={styles.postLikesContainer}>
-    
-                </div>
-                <div className={styles.postDateAndTimeContainer}>
-    
-                </div>
-                <div className={styles.commentsContainer}>
-    
+                <div className={styles.postInfoContainer}>
+                    <div className={styles.userInfoContainer}>
+
+                    </div>
+                    <div className={styles.postTextContainer}>
+        
+                    </div>
+                    <div className={styles.postLikesContainer}>
+        
+                    </div>
+                    <div className={styles.postDateAndTimeContainer}>
+        
+                    </div>
+                    <div className={styles.commentsContainer}>
+        
+                    </div>
                 </div>
             </div>
         )
