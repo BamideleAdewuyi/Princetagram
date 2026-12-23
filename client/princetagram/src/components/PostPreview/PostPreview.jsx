@@ -10,21 +10,21 @@ function PostPreview({ post }) {
 
     return(
         <div className={styles.postPreviewContainer}>
-            <Link className={styles.userLink} to={`/profile/${post.authorId}`}>
+            <Link className={styles.userPreviewLink} to={`/profile/${post.authorId}`}>
                 <div className={styles.postPreviewUserInfo}>
                     <Avatar src={avatar} styling={{ height: '3em', width: "3em" }}/>
                     <p className={styles.postPreviewUsername}>{username}</p>
                 </div>
             </Link>
-            <Link className={styles.postLink} to={`/post/${post.id}`}>
+            <Link className={styles.postPreviewLink} to={`/post/${post.id}`}>
                 <p className={styles.postPreviewText}>{post.text}</p>
-                <div className={styles.postInteractionsContainer}>
+                <div className={styles.postPreviewInteractionsContainer}>
                     {post.likes.length == 1 ? 
-                    <p className={styles.postLikes}>1 like</p> :
-                    <p className={styles.postLikes}>{post.likes.length} likes</p>}
+                    <p className={styles.postPreviewLikes}>1 like</p> :
+                    <p className={styles.postPreviewLikes}>{post.likes.length} likes</p>}
                     {post.comments.length == 1 ? 
-                    <p className={styles.postComments}>1 comment</p> :
-                    <p className={styles.postComments}>{post.comments.length} comments</p>}
+                    <p className={styles.postPreviewComments}>1 comment</p> :
+                    <p className={styles.postPreviewComments}>{post.comments.length} comments</p>}
                 </div>
                 <div className={styles.postPreviewDateAndTime}>
                     <p className={styles.postPreviewTime}>{time}</p>
