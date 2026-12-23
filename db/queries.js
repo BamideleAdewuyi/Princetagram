@@ -15,6 +15,11 @@ async function createNewUser({ avatar, username, password, profilePicture }) {
 async function findPostById({ postId }) {
     const post = await prisma.post.findUnique({
         where: { id: postId },
+        include: {
+            author:  { select: { id: true, username: true, avatar: true }  }, 
+            comments: true, 
+            likes: true,
+        },
     });
     return post;
 }
