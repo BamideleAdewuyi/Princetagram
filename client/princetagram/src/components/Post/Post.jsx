@@ -43,22 +43,24 @@ function Post() {
         return (
             <div className={styles.postContainer}>
                 <Navbar />
-                <div className={styles.postInfoContainer}>
-                    <div className={styles.userInfoContainer}>
-                        <Avatar src={post.author.avatar} styling={{ height: '9em', width: "9em" }}/>
-                        <h1 className={styles.postUsername}>{post.author.username}</h1>
-                    </div>
-                    <div className={styles.postTextContainer}>
-                        <p className={styles.postText}>{post.text}</p>
-                    </div>
-                    <div className={styles.postLikesContainer}>
-                        {post.likes.length == 1 ? 
-                        <p className={styles.postLikes}>1 like</p> :
-                        <p className={styles.postLikes}>{post.likes.length} likes</p>}
-                    </div>
-                    <div className={styles.postDateAndTimeContainer}>
-                        <p className={styles.postTime}>{new Date(post.postedAt).toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' })}</p>
-                        <p className={styles.postDate}>{new Date(post.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"})}</p>
+                <div className={styles.postInfoAndCommentsContainer}>
+                    <div className={styles.postInfoContainer}>
+                        <div className={styles.userInfoContainer}>
+                            <Avatar src={post.author.avatar} styling={{ height: '9em', width: "9em" }}/>
+                            <h1 className={styles.postUsername}>{post.author.username}</h1>
+                        </div>
+                        <div className={styles.postTextContainer}>
+                            <p className={styles.postText}>{post.text}</p>
+                        </div>
+                        <div className={styles.postLikesContainer}>
+                            {post.likes.length == 1 ? 
+                            <p className={styles.postLikes}>1 like</p> :
+                            <p className={styles.postLikes}>{post.likes.length} likes</p>}
+                        </div>
+                        <div className={styles.postDateAndTimeContainer}>
+                            <p className={styles.postTime}>{new Date(post.postedAt).toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className={styles.postDate}>{new Date(post.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"})}</p>
+                        </div>
                     </div>
                     <div className={styles.commentsContainer}>
                             <h2 className={styles.postCommentHeading}>Comments</h2>
