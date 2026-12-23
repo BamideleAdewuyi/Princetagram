@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 function Post() {
     const params = useParams();
+    const { user } = useOutletContext();
     const { postId } = params;
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
