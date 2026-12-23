@@ -1,4 +1,4 @@
-.postPreviewContainer, .postPreviewUserInfo, .postPreviewDateAndTime, .postInteractionsContainer {
+.postPreviewContainer, .postPreviewUserInfo, .postPreviewDateAndTime, .postPreviewInteractionsContainer {
     display: flex;
 }
 
@@ -11,10 +11,10 @@
     border-radius: 25px;
 }
 
-.postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate, .postLikes, .postComments {
+.postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate, .postPreviewLikes, .postPreviewComments {
     color: rgb(55, 24, 89);
 }
-.postPreviewDate, .postPreviewTime, .postLikes, .postComments {
+.postPreviewDate, .postPreviewTime, .postPreviewLikes, .postPreviewComments {
     padding-left: 1em;
     font-size: smaller;
 }
@@ -40,6 +40,6 @@
     padding-left: 5em;
 }
 
-.userLink, .postLink {
+.userPreviewLink, .postPreviewLink {
     text-decoration: none;
 }
