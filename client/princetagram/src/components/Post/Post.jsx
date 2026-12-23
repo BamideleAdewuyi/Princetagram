@@ -61,7 +61,7 @@ function Post() {
                         <p className={styles.postDate}>{new Date(post.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"})}</p>
                     </div>
                     <div className={styles.commentsContainer}>
-        
+                            <h2 className={styles.postCommentHeading}>Comments</h2>
                     </div>
                 </div>
             </div>
