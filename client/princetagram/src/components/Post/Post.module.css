@@ -1,0 +1,63 @@
+.postContainer, .postInfoAndCommentsContainer, .postInfoContainer, .userInfoContainer, .postDateAndTimeContainer {
+    display: flex;
+}
+
+.authorLink {
+    text-decoration: none;
+}
+
+.postContainer {
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
+    height: 100vh;
+}
+
+.postInfoContainer, .postInfoAndCommentsContainer {
+    flex-direction: column;
+}
+
+.postInfoAndCommentsContainer, .userInfoContainer {
+    align-items: center;
+    width: 100%;
+}
+
+.userInfoContainer {
+    margin-top: 1em;
+    justify-content: space-evenly;
+}
+
+.postTextContainer, .postInfoAndCommentsContainer {
+    margin-top: 2em;
+}
+
+.postDateAndTimeContainer, .postLikesContainer {
+    margin-top: 1em;
+}
+
+.postText {
+    font-size: larger;
+}
+
+.postDate, .postTime, .postLikes {
+    font-size: smaller;
+    margin-left: 1.5em;
+}
+
+.postText {
+    margin-left: 1em;
+}
+
+.postInfoContainer {
+    width: 80%;
+    height: 20em;
+    background-color: rgb(240, 255, 255);
+    border-radius: 25px;
+}
+
+.postUsername, .postText, .postLikes, .postTime, .postDate {
+    color: rgb(55, 24, 89);
+}
+
+.postCommentHeading {
+    color: rgb(240, 255, 255);
+}
