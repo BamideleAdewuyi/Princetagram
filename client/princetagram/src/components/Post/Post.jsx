@@ -16,7 +16,7 @@ function Post() {
             try {
                 const token = localStorage.getItem("token");
 
-                const res = await fetch(`${import.meta.env.VITE_API_PORT}/posts/${postId}`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/post/${postId}`, {
                     method: "GET",
                     headers: { "Authorization": `Bearer ${token}` },
                 });
