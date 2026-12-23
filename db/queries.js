@@ -80,7 +80,16 @@ async function createNewPost({ authorId, text }) {
         }
     });
     return post;
-}
+};
+
+async function createNewComment({ postId, authorId, text }) {
+    const comment = await prisma.comment.create({
+        text: text,
+        authorId: authorId,
+        postId: postId,
+    });
+    return comment;
+};
 
 async function findTimeline({ userId }) {
     const user = await findUserById({ userId });
@@ -363,4 +372,5 @@ module.exports = {
     deleteFriend,
     findFriends,
     findPostById,
+    createNewComment,
 };
