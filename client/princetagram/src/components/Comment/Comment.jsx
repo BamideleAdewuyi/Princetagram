@@ -5,7 +5,7 @@ import { Link } from "react-router";
 function Comment({ comment }) {
     return (
         <div className={styles.commentContainer}>
-
+            <p className={styles.commentText}>{comment.text}</p>
         </div>
     )
 };
