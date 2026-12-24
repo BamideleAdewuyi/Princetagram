@@ -74,6 +74,15 @@ function Post() {
                     </div>
                     <div className={styles.commentsContainer}>
                             <h2 className={styles.postCommentHeading}>Comments</h2>
+                            {
+                                post.comments.length > 0 ?
+                                <div className={styles.comments}>
+                                    {post.comments.map((comment, index) => (
+                                        <Comment key={index} comment={comment}/>
+                                    ))}
+                                </div> :
+                                <h2 className={styles.noCommentsHeading}>No comments</h2>
+                            }
                     </div>
                 </div>
             </div>
