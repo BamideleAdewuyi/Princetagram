@@ -1,9 +1,20 @@
-.postContainer, .postInfoAndCommentsContainer, .postInfoContainer, .userInfoContainer, .postDateAndTimeContainer {
+.postContainer, .postInfoAndCommentsContainer, .postInfoContainer, .userInfoContainer, .postDateAndTimeContainer, 
+.commentForm {
     display: flex;
 }
 
 .authorLink {
     text-decoration: none;
+}
+
+.commentFormTextArea {
+    background: 
+    linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(88, 32, 135));
+    padding: 1em 1em 0 1em;
+    color: rgb(240, 255, 255);
+    height: 5em;
+    width: 20em;
+    resize: none;
 }
 
 .postContainer {
@@ -12,11 +23,11 @@
     height: 100vh;
 }
 
-.postInfoContainer, .postInfoAndCommentsContainer {
+.postInfoContainer, .postInfoAndCommentsContainer, .commentForm {
     flex-direction: column;
 }
 
-.postInfoAndCommentsContainer, .userInfoContainer {
+.postInfoAndCommentsContainer, .userInfoContainer, .commentForm {
     align-items: center;
     width: 100%;
 }
@@ -34,10 +45,6 @@
     margin-top: 1em;
 }
 
-.postText {
-    font-size: larger;
-}
-
 .postDate, .postTime, .postLikes {
     font-size: smaller;
     margin-left: 1.5em;
@@ -45,19 +52,41 @@
 
 .postText {
     margin-left: 1em;
+    font-size: larger;
+}
+
+.postInfoContainer, .commentFormButton {
+    background-color: rgb(240, 255, 255);
+}
+
+.commentFormButton, .commentFormTextArea {
+    border-radius: 15px;
+}
+
+.commentFormButton {
+    height: 3em;
+    width: 6em;
 }
 
 .postInfoContainer {
     width: 80%;
     height: 20em;
-    background-color: rgb(240, 255, 255);
     border-radius: 25px;
 }
 
-.postUsername, .postText, .postLikes, .postTime, .postDate {
+.postUsername, .postText, .postLikes, .postTime, .postDate, .commentFormButton {
     color: rgb(55, 24, 89);
 }
 
-.postCommentHeading {
+.postCommentHeading, .noCommentsHeading {
     color: rgb(240, 255, 255);
+    text-align: center;
+}
+
+.postCommentHeading {
+    font-size: larger;
+}
+
+.noCommentsHeading {
+    font-size: large;
 }
