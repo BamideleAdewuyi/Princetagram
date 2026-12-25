@@ -84,9 +84,11 @@ async function createNewPost({ authorId, text }) {
 
 async function createNewComment({ postId, authorId, text }) {
     const comment = await prisma.comment.create({
-        text: text,
-        authorId: authorId,
-        postId: postId,
+        data: {
+            text: text,
+            authorId: authorId,
+            postId: postId,
+        }
     });
     return comment;
 };
