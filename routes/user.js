@@ -4,7 +4,6 @@ const passport = require("passport");
 const userRouter = Router();
 
 userRouter.get('/searchUsername/:username', passport.authenticate('jwt', {session: false}), userController.userByUserNameGet);
-userRouter.get('/user/:userId', passport.authenticate('jwt', {session: false}), userController.userByIdGet);
 userRouter.get('/findOtherUsers', passport.authenticate('jwt', {session: false}), userController.otherUsersGet);
 userRouter.get('/friends', passport.authenticate('jwt', {session: false}), userController.friendsGet);
 
