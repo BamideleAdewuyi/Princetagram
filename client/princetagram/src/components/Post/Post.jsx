@@ -13,6 +13,8 @@ function Post() {
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [newComment, setNewComment] = useState("");
+    const [errors, setErrors] = useState([]);
+    const [refreshKey, setRefreshKey] = useState(false);
 
     useEffect(() => {
         async function getPost() {
@@ -40,7 +42,37 @@ function Post() {
             }
         }
         getPost();
-    }, [postId]);
+    }, [postId, refreshKey]);
+
+    async function postNewComment(e) {
+        e.preventDefault();
+        const postId = post.id;
+        const text = newComment;
+        const commentObj = { text, postId };
+
+        const token = localStorage.getItem("token");
+        
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/comment/new`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+            body: JSON.stringify(commentObj),
+        })
+
+        const data = await res.json();
+
+        if (data.msg) {
+            console.log(data.msg);
+            setNewComment('');
+            setRefreshKey(prev => !prev);
+        } else {
+            setErrors(data.errors.map((error) => error.msg));
+        }
+
+        } catch(error) {
+            console.log(error)
+        }
+    }
     
     if (!isLoading && post) {
         return (
