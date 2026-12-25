@@ -69,7 +69,7 @@ function Post() {
                     </div>
                     <div className={styles.commentFormContainer}>
                         <form className={styles.commentForm}>
-                                <textarea className={styles.commentFormTextArea} name="comment" placeholder="New comment" type="text" />
+                                <textarea className={styles.commentFormTextArea} name="comment" placeholder="New comment" type="text" value={newComment} onChange={e => setNewComment(e.target.value)}/>
                                 <button className={styles.commentFormButton} type="submit">Comment</button>
                         </form>
                     </div>
