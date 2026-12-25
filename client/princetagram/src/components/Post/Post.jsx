@@ -12,6 +12,7 @@ function Post() {
     const { postId } = params;
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [newComment, setNewComment] = useState("");
 
     useEffect(() => {
         async function getPost() {
@@ -68,7 +69,7 @@ function Post() {
                     </div>
                     <div className={styles.commentFormContainer}>
                         <form className={styles.commentForm}>
-                                <textarea className={styles.commentFormTextArea} name= "comment" placeholder="New comment" type="text" />
+                                <textarea className={styles.commentFormTextArea} name="comment" placeholder="New comment" type="text" />
                                 <button className={styles.commentFormButton} type="submit">Comment</button>
                         </form>
                     </div>
