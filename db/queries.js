@@ -88,7 +88,10 @@ async function createNewComment({ postId, authorId, text }) {
             text: text,
             authorId: authorId,
             postId: postId,
-        }
+        },
+        include: {
+            author: { select: { id: true, username: true, avatar: true }}
+        },
     });
     return comment;
 };
