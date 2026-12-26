@@ -17,7 +17,7 @@ async function findPostById({ postId }) {
         where: { id: postId },
         include: {
             author:  { select: { id: true, username: true, avatar: true }  }, 
-            comments: true, 
+            comments: { include: { author : { select : { avatar: true, username: true } } } }, 
             likes: true,
         },
     });
