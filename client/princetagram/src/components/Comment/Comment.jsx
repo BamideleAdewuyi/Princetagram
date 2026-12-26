@@ -5,7 +5,7 @@ import { Link } from "react-router";
 function Comment({ comment }) {
     return (
         <div className={styles.commentContainer}>
-            <Avatar src={comment.author.avatar}/>
+            <Avatar src={comment.author.avatar} styling={{ height: '3em', width: "3em" }}/>
             <h1 className={styles.commentAuthorUsername}>{comment.author.username}</h1>
             <p className={styles.commentText}>{comment.text}</p>
         </div>
