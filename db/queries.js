@@ -31,8 +31,8 @@ async function findUserById({ userId }) {
     return user;
 }
 
-async function findLikeByIds({ authorId, postId}) {
-    const like = await prisma.like.findUnique({
+async function findLikeByIds({ authorId, postId }) {
+    const like = await prisma.like.findFirst({
         where: {
             authorId: authorId,
             postId: postId,
