@@ -11,6 +11,13 @@
     border-radius: 25px;
 }
 
+.likeIcon {
+    width: 1.5em;
+    height: 1.5em;
+    filter: invert(1);
+    justify-self: center;
+}
+
 .postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate, .postPreviewLikes, .postPreviewComments {
     color: rgb(55, 24, 89);
 }
