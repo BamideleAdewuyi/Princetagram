@@ -52,11 +52,11 @@ function PostPreview({ post }) {
             </Link>
             <div className={styles.postPreviewInteractionsContainer}>
                 {
-                
+                    isLoading ? 
+                        <Loading/> :
                     like ? 
                     <p><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
                     <p><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
-                
                 }
                 {post.likes.length == 1 ? 
                 <p className={styles.postPreviewLikes}>1 like</p> :
