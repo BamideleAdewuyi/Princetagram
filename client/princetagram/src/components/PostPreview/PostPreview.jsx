@@ -1,6 +1,7 @@
 import styles from "./PostPreview.module.css";
 import Avatar from "../Avatar/Avatar";
 import { Link } from "react-router";
+import { useEffect, useState } from "react";
 
 function PostPreview({ post }) {
     const date = new Date(post.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"});
