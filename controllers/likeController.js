@@ -8,6 +8,15 @@ function asyncHandler(fn) {
   };
 };
 
+async function likeByIdsGet(req, res) {
+    const authorId = Number(req.user.id);
+    const postId = Number(req.params.postId);
+
+    const like = await db.findLikeByIds({ authorId, postId });
+
+    return like;
+}
+
 const newLikePost = [
     validateLike,
     asyncHandler(async (req, res) => {
@@ -28,5 +37,6 @@ const newLikePost = [
 ]
 
 module.exports = {
+    likeByIdsGet,
     newLikePost,
 }
