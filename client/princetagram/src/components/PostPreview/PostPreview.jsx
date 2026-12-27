@@ -1,5 +1,6 @@
 import styles from "./PostPreview.module.css";
 import Avatar from "../Avatar/Avatar";
+import Loading from "../Loading/Loading";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 
@@ -49,21 +50,25 @@ function PostPreview({ post }) {
             <Link className={styles.postPreviewLink} to={`/post/${post.id}`}>
                 <p className={styles.postPreviewText}>{post.text}</p>
             </Link>
-                <div className={styles.postPreviewInteractionsContainer}>
-                    {like ? 
+            <div className={styles.postPreviewInteractionsContainer}>
+                {
+                
+                    like ? 
                     <p><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
-                    <p><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>}
-                    {post.likes.length == 1 ? 
-                    <p className={styles.postPreviewLikes}>1 like</p> :
-                    <p className={styles.postPreviewLikes}>{post.likes.length} likes</p>}
-                    {post.comments.length == 1 ? 
-                    <p className={styles.postPreviewComments}>1 comment</p> :
-                    <p className={styles.postPreviewComments}>{post.comments.length} comments</p>}
-                </div>
-                <div className={styles.postPreviewDateAndTime}>
-                    <p className={styles.postPreviewTime}>{time}</p>
-                    <p className={styles.postPreviewDate}>{date}</p>
-                </div>
+                    <p><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
+                
+                }
+                {post.likes.length == 1 ? 
+                <p className={styles.postPreviewLikes}>1 like</p> :
+                <p className={styles.postPreviewLikes}>{post.likes.length} likes</p>}
+                {post.comments.length == 1 ? 
+                <p className={styles.postPreviewComments}>1 comment</p> :
+                <p className={styles.postPreviewComments}>{post.comments.length} comments</p>}
+            </div>
+            <div className={styles.postPreviewDateAndTime}>
+                <p className={styles.postPreviewTime}>{time}</p>
+                <p className={styles.postPreviewDate}>{date}</p>
+            </div>
         </div>
     )
 }
