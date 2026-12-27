@@ -11,10 +11,20 @@ function asyncHandler(fn) {
 async function likeByIdsGet(req, res) {
     const authorId = Number(req.user.id);
     const postId = Number(req.params.postId);
+    const post = await db.findPostById({ postId });
+    const user = await db.findUserById({ userId: authorId });
+    const postAuthorId = Number(post.authorId);
 
-    const like = await db.findLikeByIds({ authorId, postId });
-
-    return like;
+    if (user.friendIds.includes(postAuthorId) || authorId == postAuthorId) {
+        const like = await db.findLikeByIds({ authorId, postId });
+        return res.json ({
+            like: like
+        })
+    } else {
+        return res.status(403).json({
+            msg: "Not authorised"
+        })
+    }
 }
 
 const newLikePost = [
