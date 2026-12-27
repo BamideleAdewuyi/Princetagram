@@ -41,6 +41,10 @@
     margin-top: 2em;
 }
 
+.commentsContainer {
+    overflow-y: auto;
+}
+
 .postDateAndTimeContainer, .postLikesContainer {
     margin-top: 1em;
 }
