@@ -31,6 +31,16 @@ async function findUserById({ userId }) {
     return user;
 }
 
+async function findLikeByIds({ authorId, postId}) {
+    const like = await prisma.like.findUnique({
+        where: {
+            authorId: authorId,
+            postId: postId,
+        }
+    });
+    return like;
+}
+
 async function findUserByUsername({ username }) {
     const user = await prisma.user.findFirst({
         where: { username: username },
@@ -377,6 +387,7 @@ async function deleteFriend({ userId, friendId }) {
 module.exports = {
     createNewUser,
     findUserById,
+    findLikeByIds,
     findUserByUsername,
     createNewPost,
     findTimeline,
