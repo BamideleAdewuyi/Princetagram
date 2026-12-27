@@ -12,6 +12,7 @@ function PostPreview({ post }) {
     const [isLoading, setIsLoading] = useState(true);
     const [like, setLike] = useState(null);
     const [refreshKey, setRefreshKey] = useState(false);
+    const [numLikes, setNumLikes] = useState(post.likes.length);
     const [errors, setErrors] = useState([]);
 
     useEffect(() => {
@@ -57,6 +58,7 @@ function PostPreview({ post }) {
             
             if (data.msg) {
                 console.log(data.msg);
+                setNumLikes(numLikes + 1);
                 setRefreshKey(prev => !prev);
             } else {
                 console.log(data.errors)
@@ -87,9 +89,9 @@ function PostPreview({ post }) {
                     <p><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
                     <p onClick={likePost}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
                 }
-                {post.likes.length == 1 ? 
+                {numLikes == 1 ? 
                 <p className={styles.postPreviewLikes}>1 like</p> :
-                <p className={styles.postPreviewLikes}>{post.likes.length} likes</p>}
+                <p className={styles.postPreviewLikes}>{numLikes} likes</p>}
                 {post.comments.length == 1 ? 
                 <p className={styles.postPreviewComments}>1 comment</p> :
                 <p className={styles.postPreviewComments}>{post.comments.length} comments</p>}
