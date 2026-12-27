@@ -96,6 +96,17 @@ async function createNewComment({ postId, authorId, text }) {
     return comment;
 };
 
+async function createNewLike({ authorId, postId }) {
+    const like = await prisma.like.create({
+        data: {
+            authorId: authorId,
+            postId: postId,
+        },
+    });
+
+    return like;
+}
+
 async function findTimeline({ userId }) {
     const user = await findUserById({ userId });
     const timeline = await prisma.post.findMany({
@@ -378,4 +389,5 @@ module.exports = {
     findFriends,
     findPostById,
     createNewComment,
+    createNewLike,
 };
