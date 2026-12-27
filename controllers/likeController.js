@@ -37,7 +37,8 @@ const newLikePost = [
             });
         }
         
-        const { authorId, postId } = matchedData(req);
+        const authorId = Number(req.user.id)
+        const { postId } = matchedData(req);
         
         await db.createNewLike({ authorId, postId });
         return res.status(201).json({
