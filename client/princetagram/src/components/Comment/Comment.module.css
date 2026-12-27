@@ -1,0 +1,29 @@
+.commentContainer, .commentAuthorInfoContainer {
+    display: flex;
+}
+
+.commentAuthorInfoContainer {
+    justify-content:space-around;
+    align-items: center;
+    margin-bottom: 1em;
+}
+
+.commentContainer {
+    flex-direction: column;
+    background-color: rgb(240, 255, 255);
+    color: rgb(55, 24, 89);
+    width: 20em;
+    height: 9em;
+    border-radius: 15px;
+    margin-bottom: 1em;
+    padding: 1em;
+}
+
+.commentAuthorUsername {
+    font-size: medium;
+}
+
+.commentText {
+    font-size: small;
+}
+
