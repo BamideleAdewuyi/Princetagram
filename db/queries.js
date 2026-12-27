@@ -324,6 +324,15 @@ async function cancelFriendRequest({ senderId, receiverId }) {
     }
 }
 
+async function deleteLike({ authorId, postId }) {
+    const deletedLike = await prisma.like.delete({
+        where: {
+            authorId: authorId,
+            postId: postId,
+        },
+    });
+}
+
 async function deleteFriend({ userId, friendId }) {
     const { friendIds: userFriends } = await prisma.user.findUnique({
         where: {
@@ -401,4 +410,5 @@ module.exports = {
     findPostById,
     createNewComment,
     createNewLike,
+    deleteLike,
 };
