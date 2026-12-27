@@ -44,12 +44,12 @@ function PostPreview({ post }) {
     async function likePost(e) {
         e.preventDefault();
         const postId = Number(post.id);
-        const likeObj = { postId }
+        const likeObj = { postId };
         try {
             const token = localStorage.getItem("token");
             const res = await fetch(`${import.meta.env.VITE_API_PORT}/like/new`, {
                 method: "POST",
-                headers: { "Authorization": `Bearer ${token}` },
+                headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
                 body: JSON.stringify(likeObj),
             });
 
@@ -59,6 +59,7 @@ function PostPreview({ post }) {
                 console.log(data.msg);
                 setRefreshKey(prev => !prev);
             } else {
+                console.log(data.errors)
                 setErrors(data.errors.map((error) => error.msg));
             }
 
@@ -84,7 +85,7 @@ function PostPreview({ post }) {
                         <Loading/> :
                     like ? 
                     <p><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
-                    <p><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
+                    <p onClick={likePost}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
                 }
                 {post.likes.length == 1 ? 
                 <p className={styles.postPreviewLikes}>1 like</p> :
