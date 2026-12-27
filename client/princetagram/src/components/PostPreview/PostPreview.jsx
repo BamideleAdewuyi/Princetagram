@@ -11,6 +11,8 @@ function PostPreview({ post }) {
     const username = post.author.username;
     const [isLoading, setIsLoading] = useState(true);
     const [like, setLike] = useState(null);
+    const [refreshKey, setRefreshKey] = useState(false);
+    const [errors, setErrors] = useState([]);
 
     useEffect(() => {
         async function getLike() {
@@ -37,7 +39,33 @@ function PostPreview({ post }) {
             }
         }
         getLike()
-    }, [post])
+    }, [post, refreshKey]);
+
+    async function likePost(e) {
+        e.preventDefault();
+        const postId = Number(post.id);
+        const likeObj = { postId }
+        try {
+            const token = localStorage.getItem("token");
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/like/new`, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}` },
+                body: JSON.stringify(likeObj),
+            });
+
+            const data = await res.json();
+            
+            if (data.msg) {
+                console.log(data.msg);
+                setRefreshKey(prev => !prev);
+            } else {
+                setErrors(data.errors.map((error) => error.msg));
+            }
+
+        } catch(error) {
+            console.log(error)
+        }
+    }
 
     return(
         <div className={styles.postPreviewContainer}>
