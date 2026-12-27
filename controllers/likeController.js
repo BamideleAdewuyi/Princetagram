@@ -45,9 +45,27 @@ const newLikePost = [
             msg: "Like posted successfully"
         });
     })
-]
+];
+
+async function likeDelete(req, res) {
+    const userId = Number(req.user.id);
+    const postId = Number(req.params.postId);
+
+    const like = await db.findLikeByIds({ authorId: userId, postId });
+
+    if (like) {
+        return res.json({
+            msg: "Like deleted"
+        })
+    } else {
+        return res.status(403).json({
+            msg: "Not authorised to delete like"
+        })
+    }
+};
 
 module.exports = {
     likeByIdsGet,
     newLikePost,
+    likeDelete,
 }
