@@ -327,8 +327,7 @@ async function cancelFriendRequest({ senderId, receiverId }) {
 async function deleteLike({ authorId, postId }) {
     const deletedLike = await prisma.like.delete({
         where: {
-            authorId: authorId,
-            postId: postId,
+            authorId_postId: { authorId, postId },
         },
     });
 }
