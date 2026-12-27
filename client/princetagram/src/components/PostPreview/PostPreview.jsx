@@ -8,6 +8,35 @@ function PostPreview({ post }) {
     const time = new Date(post.postedAt).toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' });
     const avatar = post.author.avatar;
     const username = post.author.username;
+    const [isLoading, setIsLoading] = useState(true);
+    const [like, setLike] = useState(null);
+
+    useEffect(() => {
+        async function getLike() {
+            try {
+                const token = localStorage.getItem("token");
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/like/${post.id}`, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${token}` },
+                })
+
+                const data = await res.json();
+                
+                if (res.ok) {
+                    setLike(data.like);
+                    setIsLoading(false);
+                } else {
+                    console.log("Like unavailable")
+                    setIsLoading(false);
+                }
+
+            } catch (error) {
+                console.log(error)
+                setIsLoading(false);
+            }
+        }
+        getLike()
+    }, [post])
 
     return(
         <div className={styles.postPreviewContainer}>
