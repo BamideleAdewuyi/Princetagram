@@ -7,4 +7,6 @@ likeRouter.get("/like/:postId", passport.authenticate('jwt', {session: false}), 
 
 likeRouter.post('/like/new', passport.authenticate('jwt', {session: false}), likeController.newLikePost);
 
+likeRouter.delete('/like/delete/:postId', passport.authenticate('jwt', {session: false}), likeController.likeDelete);
+
 module.exports = likeRouter;
