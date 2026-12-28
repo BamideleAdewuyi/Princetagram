@@ -54,6 +54,7 @@ async function likeDelete(req, res) {
     const like = await db.findLikeByIds({ authorId: userId, postId });
 
     if (like) {
+        await db.deleteLike({ authorId: userId, postId });
         return res.json({
             msg: "Like deleted"
         })
