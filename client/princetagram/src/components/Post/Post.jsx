@@ -65,6 +65,7 @@ function Post() {
         if (data.msg) {
             console.log(data.msg);
             setNewComment('');
+            setErrors([]);
             setRefreshKey(prev => !prev);
         } else {
             setErrors(data.errors.map((error) => error.msg));
