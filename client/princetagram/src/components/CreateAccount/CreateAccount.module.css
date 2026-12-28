@@ -20,15 +20,6 @@
     flex-direction: column;
 }
 
-.avatarSelectorContainer {
-    width: 35em;
-}
-
-.createAccountFormContainer {
-    width: 35em;
-    justify-content: center;
-}
-
 .createAccountButton, .createAccountInput, .avatars {
     outline: 1px solid white;
 }
@@ -60,9 +51,31 @@
 
 .avatars {
     display: grid;
-    grid-template-columns: auto auto auto;
     height: 20em;
     overflow-y: auto;
     scrollbar-gutter: stable;
     justify-content: space-evenly;
+}
+
+@media (max-width: 425px) {
+    .createAccountErrorsContainer {
+        width: 10em;
+    }
+}
+
+@media (425px < width) {
+    .avatars {
+        grid-template-columns: auto auto auto;
+    }
+}
+
+@media (1024px <= width) {
+    .avatarSelectorContainer {
+        width: 35em;
+    }
+
+    .createAccountFormContainer {
+        width: 35em;
+        justify-content: center;
+    }
 }
