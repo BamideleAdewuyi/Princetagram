@@ -1,6 +1,11 @@
 .postContainer, .postInfoAndCommentsContainer, .postInfoContainer, .userInfoContainer, .postDateAndTimeContainer, 
-.commentForm, .postLikesContainer, .postLikeButton {
+.commentForm, .postLikesContainer, .postLikeButton, .errorsContainer {
     display: flex;
+}
+
+.errorsContainer {
+    justify-content: center;
+    color: rgb(240, 255, 255);
 }
 
 .authorLink {
