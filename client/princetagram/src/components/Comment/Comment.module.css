@@ -1,4 +1,4 @@
-.commentContainer, .commentAuthorInfoContainer {
+.commentContainer, .commentAuthorInfoContainer, .commentDateAndTime {
     display: flex;
 }
 
@@ -23,7 +23,19 @@
     font-size: medium;
 }
 
-.commentText {
+.commentContainer {
+    justify-content: space-between;
+}
+
+.commentText, .commentDateAndTime {
     font-size: small;
+}
+
+.commentDateAndTime {
+    margin-top: 0.5em;
+}
+
+.commentDate {
+    margin-left: 1em;
 }
 
