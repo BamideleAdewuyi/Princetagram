@@ -161,6 +161,12 @@ function Post() {
                                 <button className={styles.commentFormButton} type="submit">Comment</button>
                         </form>
                     </div>
+                    <div className={styles.errorsContainer}>
+                        {errors.length > 0 &&
+                        errors.map((error, index) => (
+                            <Error key={index} error={error}/>
+                        ))}
+                    </div>
                     <div className={styles.commentsContainer}>
                             <h2 className={styles.postCommentHeading}>Comments</h2>
                             {
