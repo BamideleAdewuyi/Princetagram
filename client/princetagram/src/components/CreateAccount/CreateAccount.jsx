@@ -66,7 +66,7 @@ function CreateAccount() {
                         <h2 className={styles.avatarSelectorHeading}>Choose Avatar</h2>
                         <div className={styles.avatars}>
                             {avatars.map((avatar, index) => (
-                                <Avatar key={index} src={avatar} handleClick={() => setSelectedAvatar(avatar)} styling={{ height: '9em', width: "9em", padding: "1em", outline: selectedAvatar == avatar && "1px solid white" }} />
+                                <Avatar key={index} src={avatar} handleClick={() => setSelectedAvatar(avatar)} className={styles.createAccountAvatarContainer} styling={{ outline: selectedAvatar == avatar && "1px solid white" }} />
                             ))}
                         </div>
                     </div>
