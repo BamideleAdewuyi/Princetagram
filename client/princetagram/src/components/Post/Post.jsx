@@ -100,6 +100,30 @@ function Post() {
             console.log(error)
         }
     };
+
+    async function unlikePost(e) {
+        e.preventDefault();
+        try {
+            const token = localStorage.getItem("token");
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/like/delete/${post.id}`, {
+                method: "DELETE",
+                headers: { "Authorization": `Bearer ${token}` },
+            });
+
+            const data = await res.json();
+            
+            if (data.msg) {
+                console.log(data.msg);
+                setRefreshKey(prev => !prev);
+            } else {
+                console.log(data.errors)
+                setErrors(data.errors.map((error) => error.msg));
+            }
+
+        } catch(error) {
+            console.log(error)
+        }
+    };
     
     if (!isLoading && post) {
         return (
@@ -118,7 +142,7 @@ function Post() {
                         </div>
                         <div className={styles.postLikesContainer}>
                             {post.likes.some(e => e.authorId == user.id) ? 
-                                <p className={styles.postLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
+                                <p onClick={unlikePost} className={styles.postLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
                                 <p onClick={likePost} className={styles.postLikeButton}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
                             }
                             {post.likes.length == 1 ? 
