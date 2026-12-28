@@ -78,8 +78,15 @@
     border-radius: 25px;
 }
 
-.postUsername, .postText, .postLikes, .postTime, .postDate, .commentFormButton {
+.postUsername, .postText, .postLikes, .postTime, .postDate, .commentFormButton, .postLikeButton {
     color: rgb(55, 24, 89);
+}
+
+.likeIcon {
+    width: 1.5em;
+    height: 1.5em;
+    filter: invert(1);
+    justify-self: center;
 }
 
 .postCommentHeading, .noCommentsHeading {
