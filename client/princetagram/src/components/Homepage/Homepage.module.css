@@ -1,5 +1,10 @@
-.homepageContainer, .postForm, .timelineContainer {
+.homepageContainer, .postForm, .timelineContainer, .errorsContainer {
     display: flex;
+}
+
+.postFormTextArea, .errorsContainer {
+    justify-content: center;
+    color: rgb(240, 255, 255);
 }
 
 .timelineContainer, .postForm {
@@ -47,7 +52,6 @@
     background: 
     linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(88, 32, 135));
     padding: 1em 1em 0 1em;
-    color: rgb(240, 255, 255);
     height: 10em;
     resize: none;
 }
