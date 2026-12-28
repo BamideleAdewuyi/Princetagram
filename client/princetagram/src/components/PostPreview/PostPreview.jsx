@@ -111,8 +111,8 @@ function PostPreview({ post }) {
                     isLoading ? 
                         <Loading/> :
                     like ? 
-                    <p onClick={unlikePost}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
-                    <p onClick={likePost}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
+                    <p onClick={unlikePost} className={styles.postPreviewLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
+                    <p onClick={likePost} className={styles.postPreviewLikeButton}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
                 }
                 {numLikes == 1 ? 
                 <p className={styles.postPreviewLikes}>1 like</p> :
