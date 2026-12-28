@@ -92,8 +92,8 @@ function Homepage() {
                 <div className={styles.postsContainer}>
                     {isLoading ? 
                         <Loading/> :
-                        timeline.map((post, index) => (
-                        <PostPreview key={index} post={post}/>
+                        timeline.map((post) => (
+                        <PostPreview key={post.id} post={post}/>
                     ))}
                 </div>
             </div>
