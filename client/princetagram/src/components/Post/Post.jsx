@@ -90,6 +90,10 @@ function Post() {
                             <p className={styles.postText}>{post.text}</p>
                         </div>
                         <div className={styles.postLikesContainer}>
+                            {post.likes.some(e => e.authorId == user.id) ? 
+                                <p className={styles.postLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
+                                <p className={styles.postLikeButton}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
+                            }
                             {post.likes.length == 1 ? 
                             <p className={styles.postLikes}>1 like</p> :
                             <p className={styles.postLikes}>{post.likes.length} likes</p>}
