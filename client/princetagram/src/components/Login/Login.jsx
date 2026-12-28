@@ -51,14 +51,14 @@ function Login() {
                 <form onSubmit={logIn} className={styles.logInForm}>
                     <input className={styles.logInInput} placeholder="Username" type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
                     <input className={styles.logInInput} placeholder="Password" type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <div className={styles.errorsContainer}>
+                        {errors.length > 0 &&
+                        errors.map((error, index) => (
+                            <Error key={index} error={error}/>
+                        ))}
+                    </div>
                     <button className={styles.logInButton} type="submit">Log In</button>
                 </form>
-                <div className={styles.errorsContainer}>
-                    {errors.length > 0 &&
-                    errors.map((error, index) => (
-                        <Error key={index} error={error}/>
-                    ))}
-                </div>
                 <div className={styles.createAccountLinkContainer}>
                         <Link className={styles.createAccountLink} to="/createAccount">Create Account</Link>
                 </div>
