@@ -32,3 +32,9 @@
     background: 
     linear-gradient(100deg, rgb(55, 24, 89) 20rem, rgb(142, 69, 202));
 }
+
+@media (max-width: 425px) {
+    .profileContainer {
+        flex-direction: column-reverse
+    }
+}
