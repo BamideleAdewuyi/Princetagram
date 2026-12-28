@@ -1,8 +1,10 @@
+import styles from "./Error.module.css";
+
 function Error({ error }) {
     return(
-        <>
-            <p>{error}</p>
-        </>
+        <div className={styles.errorContainer}>
+            <p className={styles.errorText}>{error}</p>
+        </div>
     )
 }
 
