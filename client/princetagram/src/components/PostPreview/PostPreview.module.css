@@ -18,7 +18,7 @@
     justify-self: center;
 }
 
-.postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate, .postPreviewLikes, .postPreviewComments {
+.postPreviewUsername, .postPreviewText, .postPreviewTime, .postPreviewDate, .postPreviewLikes, .postPreviewComments, .postPreviewInteractionsContainer {
     color: rgb(55, 24, 89);
 }
 .postPreviewDate, .postPreviewTime, .postPreviewLikes, .postPreviewComments {
