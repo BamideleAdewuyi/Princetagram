@@ -7,10 +7,12 @@ function Comment({ comment }) {
     const time = new Date(comment.postedAt).toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' });
     return (
         <div className={styles.commentContainer}>
-            <div className={styles.commentAuthorInfoContainer}>
-                <Avatar src={comment.author.avatar} styling={{ height: '3em', width: "3em" }}/>
-                <h1 className={styles.commentAuthorUsername}>{comment.author.username}</h1>
-            </div>
+            <Link to={`/profile/${comment.authorId}`} className={styles.commentAuthorLink}>
+                <div className={styles.commentAuthorInfoContainer}>
+                    <Avatar src={comment.author.avatar} styling={{ height: '3em', width: "3em" }}/>
+                    <h1 className={styles.commentAuthorUsername}>{comment.author.username}</h1>
+                </div>
+            </Link>
             <p className={styles.commentText}>{comment.text}</p>
             <div className={styles.commentDateAndTime}>
                     <p className={styles.commentTime}>{time}</p>
