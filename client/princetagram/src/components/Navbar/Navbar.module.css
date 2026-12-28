@@ -40,3 +40,33 @@
     padding-right: 1em;
     padding-left: 1em;
 }
+
+@media (max-width: 375px) {
+    .navbarContainer {
+        justify-content: space-evenly;
+    }
+
+    .navbarLink {
+        font-size: 0.8em;
+    }
+
+    .navbarIcon {
+        width: 2em;
+    }
+}
+
+@media (max-width: 425px) {
+    .navbarContainer {
+        flex-direction: row;
+    }
+
+    .navbarLink {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbarLink {
+        text-align: center;
+    }
+}
