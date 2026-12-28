@@ -26,11 +26,6 @@
     filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(382%) hue-rotate(155deg) brightness(106%) contrast(103%);
 }
 
-.logInFormContainer {
-    width: 35em;
-    justify-content: center;
-}
-
 .logInForm {
     justify-content: center;
 }
@@ -65,4 +60,12 @@
     display: flex;
     justify-content: center;
     margin-top: 1em;
+}
+
+@media (1024px <= width) {
+
+    .logInFormContainer {
+        width: 35em;
+        justify-content: center;
+    }
 }
