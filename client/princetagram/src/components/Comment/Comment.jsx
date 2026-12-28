@@ -3,6 +3,8 @@ import Avatar from "../Avatar/Avatar";
 import { Link } from "react-router";
 
 function Comment({ comment }) {
+    const date = new Date(comment.postedAt.substring(0, 10)).toLocaleDateString('en-GB', {month: "short", day: "numeric", year: "numeric"});
+    const time = new Date(comment.postedAt).toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' });
     return (
         <div className={styles.commentContainer}>
             <div className={styles.commentAuthorInfoContainer}>
@@ -10,6 +12,10 @@ function Comment({ comment }) {
                 <h1 className={styles.commentAuthorUsername}>{comment.author.username}</h1>
             </div>
             <p className={styles.commentText}>{comment.text}</p>
+            <div className={styles.commentDateAndTime}>
+                    <p className={styles.commentTime}>{time}</p>
+                    <p className={styles.commentDate}>{date}</p>
+            </div>
         </div>
     )
 };
