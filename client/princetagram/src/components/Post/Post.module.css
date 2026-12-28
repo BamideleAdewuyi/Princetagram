@@ -1,5 +1,5 @@
 .postContainer, .postInfoAndCommentsContainer, .postInfoContainer, .userInfoContainer, .postDateAndTimeContainer, 
-.commentForm {
+.commentForm, .postLikesContainer, .postLikeButton {
     display: flex;
 }
 
