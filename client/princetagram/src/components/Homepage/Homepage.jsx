@@ -1,6 +1,5 @@
 import styles from "./Homepage.module.css";
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import Loading from "../Loading/Loading";
 import PostPreview from "../PostPreview/PostPreview";
@@ -9,7 +8,6 @@ import Error from "../Error/Error";
 
 function Homepage() {
 
-    const { user, setUser } = useOutletContext();
     const [text, setText] = useState('');
     const [timeline, setTimeline] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
