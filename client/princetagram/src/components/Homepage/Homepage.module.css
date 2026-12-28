@@ -62,3 +62,9 @@
     align-self: center;
     width: 30%;
 }
+
+@media (max-width: 425px) {
+    .homepageContainer {
+        flex-direction: column-reverse
+    }
+}
