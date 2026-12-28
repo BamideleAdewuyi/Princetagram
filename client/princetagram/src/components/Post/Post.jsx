@@ -5,6 +5,7 @@ import Avatar from "../Avatar/Avatar";
 import { useParams, useOutletContext, Link } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
+import Error from "../Error/Error";
 
 function Post() {
     const params = useParams();
