@@ -61,6 +61,7 @@ function Homepage() {
         if (data.msg) {
             console.log(data.msg);
             setText('');
+            setErrors([]);
             setRefreshKey(prev => !prev);
         } else {
             setErrors(data.errors.map((error) => error.msg));
