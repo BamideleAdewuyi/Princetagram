@@ -70,3 +70,9 @@
 .accountUsernameText, .noOtherUsersHeading, .profileLink {
     color: rgb(240, 255, 255);
 }
+
+@media (max-width: 425px) {
+    .findFriendsContainer {
+        flex-direction: column-reverse
+    }
+}
