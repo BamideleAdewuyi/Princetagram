@@ -2,6 +2,7 @@ import styles from "./Login.module.css"
 import { useState, useEffect } from "react"
 import { useNavigate, useOutletContext, Link } from "react-router";
 import Error from "../Error/Error";
+import princeSymbol from "../../assets/Icons/Symbol.png";
 
 function Login() {
 
@@ -47,7 +48,7 @@ function Login() {
     return(
         <div className={styles.logInContainer}>
             <div className={styles.logInFormContainer}>
-                <img className={styles.princeSymbol} src="../src/assets/Icons/Symbol.png" alt="Prince Symbol" />
+                <img className={styles.princeSymbol} src={princeSymbol} />
                 <form onSubmit={logIn} className={styles.logInForm}>
                     <input className={styles.logInInput} placeholder="Username" type="text" name="username" value={username} onChange={(e) => setUsername(e.target.value)}/>
                     <input className={styles.logInInput} placeholder="Password" type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
