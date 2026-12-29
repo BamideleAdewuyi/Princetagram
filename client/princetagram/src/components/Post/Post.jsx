@@ -6,6 +6,7 @@ import { useParams, useOutletContext, Link } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
 import Error from "../Error/Error";
+import thumbsUpIcon from "../../assets/Icons/Thumbs-Up.png";
 
 function Post() {
     const params = useParams();
@@ -144,8 +145,8 @@ function Post() {
                         </div>
                         <div className={styles.postLikesContainer}>
                             {post.likes.some(e => e.authorId == user.id) ? 
-                                <p onClick={unlikePost} className={styles.postLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src="../src/assets/Icons/Thumbs-Up.png" alt="Unlike Icon" />unlike</p> :
-                                <p onClick={likePost} className={styles.postLikeButton}><img className={styles.likeIcon} src="../src/assets/Icons/Thumbs-Up.png" alt="Like Icon" />like</p>
+                                <p onClick={unlikePost} className={styles.postLikeButton}><img className={styles.likeIcon} style={ {transform: "rotateX(180deg)"}} src={thumbsUpIcon} alt="Unlike Icon" />unlike</p> :
+                                <p onClick={likePost} className={styles.postLikeButton}><img className={styles.likeIcon} src={thumbsUpIcon} alt="Like Icon" />like</p>
                             }
                             {post.likes.length == 1 ? 
                             <p className={styles.postLikes}>1 like</p> :
