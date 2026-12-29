@@ -179,7 +179,7 @@ function FindFriends() {
                         otherUsers.length > 0 && user ?
                         otherUsers.map((otherUser, index) => (
                             <div key={index} className={styles.account}>
-                                <Avatar src={otherUser.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                                <Avatar src={otherUser.avatar} className={styles.findFriendsAvatarContainer} />
                                 <h2 className={styles.accountUsernameText}>{otherUser.username}</h2>
                                 {user.friendIds.includes(otherUser.id) ?
                                 <div className={styles.isFriendContainer}>
