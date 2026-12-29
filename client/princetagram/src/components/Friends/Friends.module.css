@@ -23,6 +23,12 @@
     align-content: flex-start;
 }
 
+.friendsAvatarContainer {
+    height: 9em;
+    width: 9em;
+    padding: 1em;
+}
+
 .friendContainer {
     justify-content: center;
     align-items: center;
