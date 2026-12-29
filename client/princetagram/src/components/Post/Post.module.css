@@ -3,6 +3,11 @@
     display: flex;
 }
 
+.postAvatarContainer {
+    height: 9em;
+    width: 9em;
+}
+
 .errorsContainer {
     justify-content: center;
     color: rgb(240, 255, 255);
@@ -105,4 +110,25 @@
 
 .noCommentsHeading {
     font-size: large;
+}
+
+@media (max-width: 425px) {
+    .postContainer {
+        flex-direction: column-reverse;
+        overflow: auto;
+    }
+
+    .commentsContainer {
+        height: 20em;
+        overflow-y: scroll;
+    }
+
+    .postAvatarContainer {
+        width: 3em;
+        height: 3em;
+    }
+
+    .postInfoContainer {
+        height: 21em;
+    }
 }
