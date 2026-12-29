@@ -135,7 +135,7 @@ function Post() {
                     <div className={styles.postInfoContainer}>
                         <Link className={styles.authorLink} to={`/profile/${post.author.id}`}>
                             <div className={styles.userInfoContainer}>
-                                <Avatar src={post.author.avatar} styling={{ height: '9em', width: "9em" }}/>
+                                <Avatar src={post.author.avatar} className={styles.postAvatarContainer} />
                                 <h1 className={styles.postUsername}>{post.author.username}</h1>
                             </div>
                         </Link>
