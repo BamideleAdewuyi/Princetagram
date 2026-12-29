@@ -19,6 +19,11 @@
     justify-self: center;
 }
 
+.postPreviewAvatarContainer {
+    height: 3em;
+    width: 3em;
+}
+
 .postPreviewInteractionsContainer, .postPreviewLikeButton {
     align-items: center;
 }
