@@ -81,7 +81,7 @@ function Friends() {
                         friends.length > 0 && user ?
                         friends.map((friend, index) => (
                             <div key={index} className={styles.account}>
-                                <Avatar src={friend.avatar} styling={{ height: '9em', width: "9em", padding: "1em" }}/>
+                                <Avatar src={friend.avatar} className={styles.friendsAvatarContainer} />
                                 <h2 className={styles.accountUsernameText}>{friend.username}</h2>
                                 <div className={styles.friendContainer}>
                                     <Link className={styles.profileLink} to={`/profile/${friend.id}`}>Go to profile</Link>
