@@ -81,4 +81,21 @@
     .findFriendsContainer {
         flex-direction: column-reverse
     }
+
+    .findFriendsAvatarContainer {
+        height: 5em;
+        width: 5em;
+    }
+
+    .accountsContainer {
+        display: block;
+        overflow-y: auto;
+    }
+
+    .account {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
 }
