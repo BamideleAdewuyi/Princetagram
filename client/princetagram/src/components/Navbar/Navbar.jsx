@@ -1,6 +1,7 @@
 import styles from "./Navbar.module.css";
 import { Link, useOutletContext, useNavigate } from "react-router";
 import { useEffect } from "react";
+import princeSymbol from "../../assets/Icons/Symbol.png";
 
 function Navbar() {
 
@@ -13,7 +14,7 @@ function Navbar() {
             }, [user, navigate]);
     return (
         <div className={styles.navbarContainer}>
-            <img className={styles.navbarPrinceSymbol} src="../src/assets/Icons/Symbol.png" alt="Prince Symbol" />
+            <img className={styles.navbarPrinceSymbol} src={princeSymbol} />
             <Link className={styles.navbarLink} to={"/"}><img className={styles.navbarIcon} src="../src/assets/Icons/home-account.svg" alt="Home Icon" />Home</Link>
             <Link className={styles.navbarLink} to={`/profile/${user && user.id}`}><img className={styles.navbarIcon} src="../src/assets/Icons/card-account-details.svg" alt="Profile Icon" />Profile</Link>
             <Link className={styles.navbarLink} to={"/findFriends"}><img className={styles.navbarIcon} src="../src/assets/Icons/magnify.svg" alt="Magnifying Glass Icon" />Find Friends</Link>
