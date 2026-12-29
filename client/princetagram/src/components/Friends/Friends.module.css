@@ -59,3 +59,26 @@
 .accountUsernameText, .noFriendsHeading, .profileLink {
     color: rgb(240, 255, 255);
 }
+
+@media (max-width: 425px) {
+    .friendsContainer {
+        flex-direction: column-reverse
+    }
+
+    .friendsAvatarContainer {
+        height: 5em;
+        width: 5em;
+    }
+
+    .accountsContainer {
+        display: block;
+        overflow-y: auto;
+    }
+
+    .account {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
