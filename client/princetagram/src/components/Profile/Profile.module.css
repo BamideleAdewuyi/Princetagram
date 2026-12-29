@@ -11,6 +11,11 @@
     -webkit-backdrop-filter: blur(12px);
 }
 
+.profileAvatarContainer {
+    height: 12em;
+    width: 12em;
+}
+
 .profileContainer, .timelineContainer {
     width: 100%;
 }
